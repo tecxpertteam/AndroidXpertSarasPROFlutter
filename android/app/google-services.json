@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "651719725479",
+    "project_id": "saras-procurement",
+    "storage_bucket": "saras-procurement.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:651719725479:android:488eb408f23d34ee086682",
+        "android_client_info": {
+          "package_name": "com.tecxpert.saras_pro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "651719725479-lg7r5jgjiiki0eon1odkojnao4uka1th.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAaG46DiUPpgS6yA659i3sqpWaOxc2SGwk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "651719725479-lg7r5jgjiiki0eon1odkojnao4uka1th.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
