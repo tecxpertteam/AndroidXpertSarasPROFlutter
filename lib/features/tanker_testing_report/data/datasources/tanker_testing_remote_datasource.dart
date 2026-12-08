@@ -1,0 +1,56 @@
+import 'package:package_info_plus/package_info_plus.dart';
+
+import '../../../../core/config/env_config.dart';
+import '../../../../core/constants/api_endpoints.dart';
+import '../../../../core/constants/storage_keys.dart';
+import '../../../../core/network/dio_client.dart';
+import '../../../../core/services/prefs_service.dart';
+import '../models/tanker_testing_models.dart';
+
+abstract class TankerTestingRemoteDataSource {
+  Future<TankerTestingResponse> getDetails({
+    required String fromDate,
+    required String toDate,
+  });
+}
+
+class TankerTestingRemoteDataSourceImpl
+    implements TankerTestingRemoteDataSource {
+  TankerTestingRemoteDataSourceImpl({
+    required DioClient client,
+    required PrefsService prefs,
+  }) : _client = client,
+       _prefs = prefs;
+
+  final DioClient _client;
+  final PrefsService _prefs;
+
+  Future<Map<String, dynamic>> _authFields() async {
+    final info = await PackageInfo.fromPlatform();
+    return {
+      'Key': EnvConfig.appKey,
+      'APPName': EnvConfig.appPackage,
+      'APPVersion': info.buildNumber,
+      'APPUserCode': _prefs.getString(StorageKeys.prefAppUserCode),
+      'APPUserPwd': _prefs.getString(StorageKeys.prefAppUserPassword),
+    };
+  }
+
+  @override
+  Future<TankerTestingResponse> getDetails({
+    required String fromDate,
+    required String toDate,
+  }) async {
+    final fields = await _authFields();
+    fields.addAll({'StrFromDate': fromDate, 'StrToDate': toDate});
+    final response = await _client.postFormSession<Map<String, dynamic>>(
+      ApiEndpoints.getTankerDetail,
+      fields: fields,
+    );
+    final data = response.data;
+    if (data == null) {
+      throw Exception('Empty GetTankerDetail response');
+    }
+    return TankerTestingResponse.fromJson(data);
+  }
+}
