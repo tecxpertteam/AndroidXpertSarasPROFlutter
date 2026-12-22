@@ -32,6 +32,7 @@ String dashboardModuleLabel(AppLocalizations l10n, DashboardModuleId id) {
     DashboardModuleId.societyCollection => l10n.menuSocietyCollection,
     DashboardModuleId.farmerSaleRegister => l10n.menuFarmerSaleRegister,
     DashboardModuleId.productStatus => l10n.menuProductStatus,
+    DashboardModuleId.dcsDemandReport => '${l10n.menuDcsDemand} Report',
     DashboardModuleId.dcsApprovedDemand => l10n.menuDcsApprovedDemand,
     DashboardModuleId.farmerMilkPurchaseRegister =>
       l10n.menuFarmerMilkPurchaseRegister,
@@ -43,6 +44,7 @@ String dashboardModuleLabel(AppLocalizations l10n, DashboardModuleId id) {
     DashboardModuleId.transportReport => l10n.menuTransportReport,
     DashboardModuleId.milkBillPrint => l10n.menuMilkBillPrint,
     DashboardModuleId.dcsSaleBillPrint => l10n.menuDcsSaleBillPrint,
+    DashboardModuleId.transporterBillPrint => l10n.menuTransporterBillPrint,
     DashboardModuleId.tankerTesting => l10n.menuTankerTesting,
     DashboardModuleId.farmerRegistration => l10n.menuFarmerRegistration,
     DashboardModuleId.updateDcsMasters => l10n.menuUpdateDcsMasters,

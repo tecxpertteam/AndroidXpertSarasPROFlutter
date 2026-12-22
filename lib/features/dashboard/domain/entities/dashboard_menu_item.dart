@@ -28,6 +28,7 @@ enum DashboardModuleId {
   societyCollection,
   farmerSaleRegister,
   productStatus,
+  dcsDemandReport,
   dcsApprovedDemand,
   farmerMilkPurchaseRegister,
   farmerCycleWisePayment,
@@ -37,6 +38,7 @@ enum DashboardModuleId {
   transportReport,
   milkBillPrint,
   dcsSaleBillPrint,
+  transporterBillPrint,
   tankerTesting,
 
   // Masters

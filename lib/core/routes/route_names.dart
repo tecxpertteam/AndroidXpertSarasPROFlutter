@@ -60,6 +60,7 @@ class RouteNames {
   static const String transportReport = 'transportReport';
   static const String milkBillPrint = 'milkBillPrint';
   static const String dcsSaleBillPrint = 'dcsSaleBillPrint';
+  static const String transporterBillPrint = 'transporterBillPrint';
   static const String tankerTesting = 'tankerTesting';
   static const String trackTanker = 'trackTanker';
   static const String dcsProfile = 'dcsProfile';
@@ -130,6 +131,7 @@ class RoutePaths {
   static const String transportReport = '/transport-report';
   static const String milkBillPrint = '/milk-bill-print';
   static const String dcsSaleBillPrint = '/dcs-sale-bill-print';
+  static const String transporterBillPrint = '/transporter-bill-print';
   static const String tankerTesting = '/tanker-testing';
   static const String trackTanker = '/track-tanker';
   static const String dcsProfile = '/dcs-profile';

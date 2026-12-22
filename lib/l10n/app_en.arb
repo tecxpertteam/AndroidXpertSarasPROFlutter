@@ -71,6 +71,7 @@
   "menuTransportReport": "BMC Report",
   "menuMilkBillPrint": "Milk Bill Print",
   "menuDcsSaleBillPrint": "DCS Sale Bill Print",
+  "menuTransporterBillPrint": "Transporter Bill Print",
   "menuTankerTesting": "Tanker Testing",
   "menuFarmerRegistration": "Farmer Registration",
   "menuUpdateDcsMasters": "Update DCS Masters",

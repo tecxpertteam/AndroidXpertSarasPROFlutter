@@ -48,8 +48,7 @@ class DcsDemandExcel {
       l10n.itemDescription,
       l10n.uom,
       l10n.qty,
-      l10n.rate,
-      l10n.amount,
+      l10n.approveQty,
       l10n.status,
     ]);
     for (final r in rows) {
@@ -59,8 +58,7 @@ class DcsDemandExcel {
         r.itemDescription,
         r.uom,
         '${r.qty ?? ''}',
-        '${r.rate ?? ''}',
-        '${r.amount ?? ''}',
+        '${r.approveQty ?? ''}',
         '${r.status ?? ''}',
       ]);
     }

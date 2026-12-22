@@ -34,6 +34,8 @@ abstract class LoginDataItem with _$LoginDataItem {
     @JsonKey(name: 'User_APP_Type') String? userAppType,
     @JsonKey(name: 'Result') String? result,
     @JsonKey(name: 'Mcc_Code_VLC_Uploader') String? mccCodeVlcUploader,
+    @JsonKey(name: 'Zone_Code') String? zoneCode,
+    @JsonKey(name: 'Zone_Name') String? zoneName,
   }) = _LoginDataItem;
 
   factory LoginDataItem.fromJson(Map<String, dynamic> json) =>

@@ -1387,7 +1387,7 @@ as String?,
 /// @nodoc
 mixin _$DcsDemandRow {
 
-@JsonKey(name: 'PK_Id') dynamic get pkId;@JsonKey(name: 'Doc_Date') String? get docDate;@JsonKey(name: 'Item_Code') String? get itemCode;@JsonKey(name: 'Item_Description') String? get itemDescription;@JsonKey(name: 'Qty') dynamic get qty;@JsonKey(name: 'UOM') String? get uom;@JsonKey(name: 'Rate') dynamic get rate;@JsonKey(name: 'Amount') dynamic get amount;@JsonKey(name: 'Price_code') dynamic get priceCode;@JsonKey(name: 'Status') dynamic get status;@JsonKey(name: 'Result') String? get result;
+@JsonKey(name: 'PK_Id') dynamic get pkId;@JsonKey(name: 'Doc_Date') String? get docDate;@JsonKey(name: 'Item_Code') String? get itemCode;@JsonKey(name: 'Item_Description') String? get itemDescription;@JsonKey(name: 'Qty') dynamic get qty;@JsonKey(name: 'Approve_Qty') dynamic get approveQty;@JsonKey(name: 'UOM') String? get uom;@JsonKey(name: 'Rate') dynamic get rate;@JsonKey(name: 'Amount') dynamic get amount;@JsonKey(name: 'Price_code') dynamic get priceCode;@JsonKey(name: 'Status') dynamic get status;@JsonKey(name: 'Result') String? get result;
 /// Create a copy of DcsDemandRow
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1400,16 +1400,16 @@ $DcsDemandRowCopyWith<DcsDemandRow> get copyWith => _$DcsDemandRowCopyWithImpl<D
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DcsDemandRow&&const DeepCollectionEquality().equals(other.pkId, pkId)&&(identical(other.docDate, docDate) || other.docDate == docDate)&&(identical(other.itemCode, itemCode) || other.itemCode == itemCode)&&(identical(other.itemDescription, itemDescription) || other.itemDescription == itemDescription)&&const DeepCollectionEquality().equals(other.qty, qty)&&(identical(other.uom, uom) || other.uom == uom)&&const DeepCollectionEquality().equals(other.rate, rate)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.priceCode, priceCode)&&const DeepCollectionEquality().equals(other.status, status)&&(identical(other.result, result) || other.result == result));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DcsDemandRow&&const DeepCollectionEquality().equals(other.pkId, pkId)&&(identical(other.docDate, docDate) || other.docDate == docDate)&&(identical(other.itemCode, itemCode) || other.itemCode == itemCode)&&(identical(other.itemDescription, itemDescription) || other.itemDescription == itemDescription)&&const DeepCollectionEquality().equals(other.qty, qty)&&const DeepCollectionEquality().equals(other.approveQty, approveQty)&&(identical(other.uom, uom) || other.uom == uom)&&const DeepCollectionEquality().equals(other.rate, rate)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.priceCode, priceCode)&&const DeepCollectionEquality().equals(other.status, status)&&(identical(other.result, result) || other.result == result));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(pkId),docDate,itemCode,itemDescription,const DeepCollectionEquality().hash(qty),uom,const DeepCollectionEquality().hash(rate),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(priceCode),const DeepCollectionEquality().hash(status),result);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(pkId),docDate,itemCode,itemDescription,const DeepCollectionEquality().hash(qty),const DeepCollectionEquality().hash(approveQty),uom,const DeepCollectionEquality().hash(rate),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(priceCode),const DeepCollectionEquality().hash(status),result);
 
 @override
 String toString() {
-  return 'DcsDemandRow(pkId: $pkId, docDate: $docDate, itemCode: $itemCode, itemDescription: $itemDescription, qty: $qty, uom: $uom, rate: $rate, amount: $amount, priceCode: $priceCode, status: $status, result: $result)';
+  return 'DcsDemandRow(pkId: $pkId, docDate: $docDate, itemCode: $itemCode, itemDescription: $itemDescription, qty: $qty, approveQty: $approveQty, uom: $uom, rate: $rate, amount: $amount, priceCode: $priceCode, status: $status, result: $result)';
 }
 
 
@@ -1420,7 +1420,7 @@ abstract mixin class $DcsDemandRowCopyWith<$Res>  {
   factory $DcsDemandRowCopyWith(DcsDemandRow value, $Res Function(DcsDemandRow) _then) = _$DcsDemandRowCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'PK_Id') dynamic pkId,@JsonKey(name: 'Doc_Date') String? docDate,@JsonKey(name: 'Item_Code') String? itemCode,@JsonKey(name: 'Item_Description') String? itemDescription,@JsonKey(name: 'Qty') dynamic qty,@JsonKey(name: 'UOM') String? uom,@JsonKey(name: 'Rate') dynamic rate,@JsonKey(name: 'Amount') dynamic amount,@JsonKey(name: 'Price_code') dynamic priceCode,@JsonKey(name: 'Status') dynamic status,@JsonKey(name: 'Result') String? result
+@JsonKey(name: 'PK_Id') dynamic pkId,@JsonKey(name: 'Doc_Date') String? docDate,@JsonKey(name: 'Item_Code') String? itemCode,@JsonKey(name: 'Item_Description') String? itemDescription,@JsonKey(name: 'Qty') dynamic qty,@JsonKey(name: 'Approve_Qty') dynamic approveQty,@JsonKey(name: 'UOM') String? uom,@JsonKey(name: 'Rate') dynamic rate,@JsonKey(name: 'Amount') dynamic amount,@JsonKey(name: 'Price_code') dynamic priceCode,@JsonKey(name: 'Status') dynamic status,@JsonKey(name: 'Result') String? result
 });
 
 
@@ -1437,13 +1437,14 @@ class _$DcsDemandRowCopyWithImpl<$Res>
 
 /// Create a copy of DcsDemandRow
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? pkId = freezed,Object? docDate = freezed,Object? itemCode = freezed,Object? itemDescription = freezed,Object? qty = freezed,Object? uom = freezed,Object? rate = freezed,Object? amount = freezed,Object? priceCode = freezed,Object? status = freezed,Object? result = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? pkId = freezed,Object? docDate = freezed,Object? itemCode = freezed,Object? itemDescription = freezed,Object? qty = freezed,Object? approveQty = freezed,Object? uom = freezed,Object? rate = freezed,Object? amount = freezed,Object? priceCode = freezed,Object? status = freezed,Object? result = freezed,}) {
   return _then(_self.copyWith(
 pkId: freezed == pkId ? _self.pkId : pkId // ignore: cast_nullable_to_non_nullable
 as dynamic,docDate: freezed == docDate ? _self.docDate : docDate // ignore: cast_nullable_to_non_nullable
 as String?,itemCode: freezed == itemCode ? _self.itemCode : itemCode // ignore: cast_nullable_to_non_nullable
 as String?,itemDescription: freezed == itemDescription ? _self.itemDescription : itemDescription // ignore: cast_nullable_to_non_nullable
 as String?,qty: freezed == qty ? _self.qty : qty // ignore: cast_nullable_to_non_nullable
+as dynamic,approveQty: freezed == approveQty ? _self.approveQty : approveQty // ignore: cast_nullable_to_non_nullable
 as dynamic,uom: freezed == uom ? _self.uom : uom // ignore: cast_nullable_to_non_nullable
 as String?,rate: freezed == rate ? _self.rate : rate // ignore: cast_nullable_to_non_nullable
 as dynamic,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
@@ -1535,10 +1536,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'PK_Id')  dynamic pkId, @JsonKey(name: 'Doc_Date')  String? docDate, @JsonKey(name: 'Item_Code')  String? itemCode, @JsonKey(name: 'Item_Description')  String? itemDescription, @JsonKey(name: 'Qty')  dynamic qty, @JsonKey(name: 'UOM')  String? uom, @JsonKey(name: 'Rate')  dynamic rate, @JsonKey(name: 'Amount')  dynamic amount, @JsonKey(name: 'Price_code')  dynamic priceCode, @JsonKey(name: 'Status')  dynamic status, @JsonKey(name: 'Result')  String? result)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'PK_Id')  dynamic pkId, @JsonKey(name: 'Doc_Date')  String? docDate, @JsonKey(name: 'Item_Code')  String? itemCode, @JsonKey(name: 'Item_Description')  String? itemDescription, @JsonKey(name: 'Qty')  dynamic qty, @JsonKey(name: 'Approve_Qty')  dynamic approveQty, @JsonKey(name: 'UOM')  String? uom, @JsonKey(name: 'Rate')  dynamic rate, @JsonKey(name: 'Amount')  dynamic amount, @JsonKey(name: 'Price_code')  dynamic priceCode, @JsonKey(name: 'Status')  dynamic status, @JsonKey(name: 'Result')  String? result)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DcsDemandRow() when $default != null:
-return $default(_that.pkId,_that.docDate,_that.itemCode,_that.itemDescription,_that.qty,_that.uom,_that.rate,_that.amount,_that.priceCode,_that.status,_that.result);case _:
+return $default(_that.pkId,_that.docDate,_that.itemCode,_that.itemDescription,_that.qty,_that.approveQty,_that.uom,_that.rate,_that.amount,_that.priceCode,_that.status,_that.result);case _:
   return orElse();
 
 }
@@ -1556,10 +1557,10 @@ return $default(_that.pkId,_that.docDate,_that.itemCode,_that.itemDescription,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'PK_Id')  dynamic pkId, @JsonKey(name: 'Doc_Date')  String? docDate, @JsonKey(name: 'Item_Code')  String? itemCode, @JsonKey(name: 'Item_Description')  String? itemDescription, @JsonKey(name: 'Qty')  dynamic qty, @JsonKey(name: 'UOM')  String? uom, @JsonKey(name: 'Rate')  dynamic rate, @JsonKey(name: 'Amount')  dynamic amount, @JsonKey(name: 'Price_code')  dynamic priceCode, @JsonKey(name: 'Status')  dynamic status, @JsonKey(name: 'Result')  String? result)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'PK_Id')  dynamic pkId, @JsonKey(name: 'Doc_Date')  String? docDate, @JsonKey(name: 'Item_Code')  String? itemCode, @JsonKey(name: 'Item_Description')  String? itemDescription, @JsonKey(name: 'Qty')  dynamic qty, @JsonKey(name: 'Approve_Qty')  dynamic approveQty, @JsonKey(name: 'UOM')  String? uom, @JsonKey(name: 'Rate')  dynamic rate, @JsonKey(name: 'Amount')  dynamic amount, @JsonKey(name: 'Price_code')  dynamic priceCode, @JsonKey(name: 'Status')  dynamic status, @JsonKey(name: 'Result')  String? result)  $default,) {final _that = this;
 switch (_that) {
 case _DcsDemandRow():
-return $default(_that.pkId,_that.docDate,_that.itemCode,_that.itemDescription,_that.qty,_that.uom,_that.rate,_that.amount,_that.priceCode,_that.status,_that.result);case _:
+return $default(_that.pkId,_that.docDate,_that.itemCode,_that.itemDescription,_that.qty,_that.approveQty,_that.uom,_that.rate,_that.amount,_that.priceCode,_that.status,_that.result);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1576,10 +1577,10 @@ return $default(_that.pkId,_that.docDate,_that.itemCode,_that.itemDescription,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'PK_Id')  dynamic pkId, @JsonKey(name: 'Doc_Date')  String? docDate, @JsonKey(name: 'Item_Code')  String? itemCode, @JsonKey(name: 'Item_Description')  String? itemDescription, @JsonKey(name: 'Qty')  dynamic qty, @JsonKey(name: 'UOM')  String? uom, @JsonKey(name: 'Rate')  dynamic rate, @JsonKey(name: 'Amount')  dynamic amount, @JsonKey(name: 'Price_code')  dynamic priceCode, @JsonKey(name: 'Status')  dynamic status, @JsonKey(name: 'Result')  String? result)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'PK_Id')  dynamic pkId, @JsonKey(name: 'Doc_Date')  String? docDate, @JsonKey(name: 'Item_Code')  String? itemCode, @JsonKey(name: 'Item_Description')  String? itemDescription, @JsonKey(name: 'Qty')  dynamic qty, @JsonKey(name: 'Approve_Qty')  dynamic approveQty, @JsonKey(name: 'UOM')  String? uom, @JsonKey(name: 'Rate')  dynamic rate, @JsonKey(name: 'Amount')  dynamic amount, @JsonKey(name: 'Price_code')  dynamic priceCode, @JsonKey(name: 'Status')  dynamic status, @JsonKey(name: 'Result')  String? result)?  $default,) {final _that = this;
 switch (_that) {
 case _DcsDemandRow() when $default != null:
-return $default(_that.pkId,_that.docDate,_that.itemCode,_that.itemDescription,_that.qty,_that.uom,_that.rate,_that.amount,_that.priceCode,_that.status,_that.result);case _:
+return $default(_that.pkId,_that.docDate,_that.itemCode,_that.itemDescription,_that.qty,_that.approveQty,_that.uom,_that.rate,_that.amount,_that.priceCode,_that.status,_that.result);case _:
   return null;
 
 }
@@ -1591,7 +1592,7 @@ return $default(_that.pkId,_that.docDate,_that.itemCode,_that.itemDescription,_t
 
 @JsonSerializable(converters: asmxJsonConverters)
 class _DcsDemandRow implements DcsDemandRow {
-  const _DcsDemandRow({@JsonKey(name: 'PK_Id') this.pkId, @JsonKey(name: 'Doc_Date') this.docDate, @JsonKey(name: 'Item_Code') this.itemCode, @JsonKey(name: 'Item_Description') this.itemDescription, @JsonKey(name: 'Qty') this.qty, @JsonKey(name: 'UOM') this.uom, @JsonKey(name: 'Rate') this.rate, @JsonKey(name: 'Amount') this.amount, @JsonKey(name: 'Price_code') this.priceCode, @JsonKey(name: 'Status') this.status, @JsonKey(name: 'Result') this.result});
+  const _DcsDemandRow({@JsonKey(name: 'PK_Id') this.pkId, @JsonKey(name: 'Doc_Date') this.docDate, @JsonKey(name: 'Item_Code') this.itemCode, @JsonKey(name: 'Item_Description') this.itemDescription, @JsonKey(name: 'Qty') this.qty, @JsonKey(name: 'Approve_Qty') this.approveQty, @JsonKey(name: 'UOM') this.uom, @JsonKey(name: 'Rate') this.rate, @JsonKey(name: 'Amount') this.amount, @JsonKey(name: 'Price_code') this.priceCode, @JsonKey(name: 'Status') this.status, @JsonKey(name: 'Result') this.result});
   factory _DcsDemandRow.fromJson(Map<String, dynamic> json) => _$DcsDemandRowFromJson(json);
 
 @override@JsonKey(name: 'PK_Id') final  dynamic pkId;
@@ -1599,6 +1600,7 @@ class _DcsDemandRow implements DcsDemandRow {
 @override@JsonKey(name: 'Item_Code') final  String? itemCode;
 @override@JsonKey(name: 'Item_Description') final  String? itemDescription;
 @override@JsonKey(name: 'Qty') final  dynamic qty;
+@override@JsonKey(name: 'Approve_Qty') final  dynamic approveQty;
 @override@JsonKey(name: 'UOM') final  String? uom;
 @override@JsonKey(name: 'Rate') final  dynamic rate;
 @override@JsonKey(name: 'Amount') final  dynamic amount;
@@ -1619,16 +1621,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DcsDemandRow&&const DeepCollectionEquality().equals(other.pkId, pkId)&&(identical(other.docDate, docDate) || other.docDate == docDate)&&(identical(other.itemCode, itemCode) || other.itemCode == itemCode)&&(identical(other.itemDescription, itemDescription) || other.itemDescription == itemDescription)&&const DeepCollectionEquality().equals(other.qty, qty)&&(identical(other.uom, uom) || other.uom == uom)&&const DeepCollectionEquality().equals(other.rate, rate)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.priceCode, priceCode)&&const DeepCollectionEquality().equals(other.status, status)&&(identical(other.result, result) || other.result == result));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DcsDemandRow&&const DeepCollectionEquality().equals(other.pkId, pkId)&&(identical(other.docDate, docDate) || other.docDate == docDate)&&(identical(other.itemCode, itemCode) || other.itemCode == itemCode)&&(identical(other.itemDescription, itemDescription) || other.itemDescription == itemDescription)&&const DeepCollectionEquality().equals(other.qty, qty)&&const DeepCollectionEquality().equals(other.approveQty, approveQty)&&(identical(other.uom, uom) || other.uom == uom)&&const DeepCollectionEquality().equals(other.rate, rate)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.priceCode, priceCode)&&const DeepCollectionEquality().equals(other.status, status)&&(identical(other.result, result) || other.result == result));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(pkId),docDate,itemCode,itemDescription,const DeepCollectionEquality().hash(qty),uom,const DeepCollectionEquality().hash(rate),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(priceCode),const DeepCollectionEquality().hash(status),result);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(pkId),docDate,itemCode,itemDescription,const DeepCollectionEquality().hash(qty),const DeepCollectionEquality().hash(approveQty),uom,const DeepCollectionEquality().hash(rate),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(priceCode),const DeepCollectionEquality().hash(status),result);
 
 @override
 String toString() {
-  return 'DcsDemandRow(pkId: $pkId, docDate: $docDate, itemCode: $itemCode, itemDescription: $itemDescription, qty: $qty, uom: $uom, rate: $rate, amount: $amount, priceCode: $priceCode, status: $status, result: $result)';
+  return 'DcsDemandRow(pkId: $pkId, docDate: $docDate, itemCode: $itemCode, itemDescription: $itemDescription, qty: $qty, approveQty: $approveQty, uom: $uom, rate: $rate, amount: $amount, priceCode: $priceCode, status: $status, result: $result)';
 }
 
 
@@ -1639,7 +1641,7 @@ abstract mixin class _$DcsDemandRowCopyWith<$Res> implements $DcsDemandRowCopyWi
   factory _$DcsDemandRowCopyWith(_DcsDemandRow value, $Res Function(_DcsDemandRow) _then) = __$DcsDemandRowCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'PK_Id') dynamic pkId,@JsonKey(name: 'Doc_Date') String? docDate,@JsonKey(name: 'Item_Code') String? itemCode,@JsonKey(name: 'Item_Description') String? itemDescription,@JsonKey(name: 'Qty') dynamic qty,@JsonKey(name: 'UOM') String? uom,@JsonKey(name: 'Rate') dynamic rate,@JsonKey(name: 'Amount') dynamic amount,@JsonKey(name: 'Price_code') dynamic priceCode,@JsonKey(name: 'Status') dynamic status,@JsonKey(name: 'Result') String? result
+@JsonKey(name: 'PK_Id') dynamic pkId,@JsonKey(name: 'Doc_Date') String? docDate,@JsonKey(name: 'Item_Code') String? itemCode,@JsonKey(name: 'Item_Description') String? itemDescription,@JsonKey(name: 'Qty') dynamic qty,@JsonKey(name: 'Approve_Qty') dynamic approveQty,@JsonKey(name: 'UOM') String? uom,@JsonKey(name: 'Rate') dynamic rate,@JsonKey(name: 'Amount') dynamic amount,@JsonKey(name: 'Price_code') dynamic priceCode,@JsonKey(name: 'Status') dynamic status,@JsonKey(name: 'Result') String? result
 });
 
 
@@ -1656,13 +1658,14 @@ class __$DcsDemandRowCopyWithImpl<$Res>
 
 /// Create a copy of DcsDemandRow
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? pkId = freezed,Object? docDate = freezed,Object? itemCode = freezed,Object? itemDescription = freezed,Object? qty = freezed,Object? uom = freezed,Object? rate = freezed,Object? amount = freezed,Object? priceCode = freezed,Object? status = freezed,Object? result = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? pkId = freezed,Object? docDate = freezed,Object? itemCode = freezed,Object? itemDescription = freezed,Object? qty = freezed,Object? approveQty = freezed,Object? uom = freezed,Object? rate = freezed,Object? amount = freezed,Object? priceCode = freezed,Object? status = freezed,Object? result = freezed,}) {
   return _then(_DcsDemandRow(
 pkId: freezed == pkId ? _self.pkId : pkId // ignore: cast_nullable_to_non_nullable
 as dynamic,docDate: freezed == docDate ? _self.docDate : docDate // ignore: cast_nullable_to_non_nullable
 as String?,itemCode: freezed == itemCode ? _self.itemCode : itemCode // ignore: cast_nullable_to_non_nullable
 as String?,itemDescription: freezed == itemDescription ? _self.itemDescription : itemDescription // ignore: cast_nullable_to_non_nullable
 as String?,qty: freezed == qty ? _self.qty : qty // ignore: cast_nullable_to_non_nullable
+as dynamic,approveQty: freezed == approveQty ? _self.approveQty : approveQty // ignore: cast_nullable_to_non_nullable
 as dynamic,uom: freezed == uom ? _self.uom : uom // ignore: cast_nullable_to_non_nullable
 as String?,rate: freezed == rate ? _self.rate : rate // ignore: cast_nullable_to_non_nullable
 as dynamic,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
@@ -2505,6 +2508,851 @@ as dynamic,uom: freezed == uom ? _self.uom : uom // ignore: cast_nullable_to_non
 as String?,rate: freezed == rate ? _self.rate : rate // ignore: cast_nullable_to_non_nullable
 as dynamic,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as dynamic,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$GetDcsAddDemandDataResponse {
+
+@JsonKey(name: 'Result') String? get result;@JsonKey(name: 'GetDCSAddDemandData') List<DcsAddDemandDataItem>? get demandDataList;@JsonKey(name: 'Error_Msg') String? get errorMsg;
+/// Create a copy of GetDcsAddDemandDataResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GetDcsAddDemandDataResponseCopyWith<GetDcsAddDemandDataResponse> get copyWith => _$GetDcsAddDemandDataResponseCopyWithImpl<GetDcsAddDemandDataResponse>(this as GetDcsAddDemandDataResponse, _$identity);
+
+  /// Serializes this GetDcsAddDemandDataResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetDcsAddDemandDataResponse&&(identical(other.result, result) || other.result == result)&&const DeepCollectionEquality().equals(other.demandDataList, demandDataList)&&(identical(other.errorMsg, errorMsg) || other.errorMsg == errorMsg));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,result,const DeepCollectionEquality().hash(demandDataList),errorMsg);
+
+@override
+String toString() {
+  return 'GetDcsAddDemandDataResponse(result: $result, demandDataList: $demandDataList, errorMsg: $errorMsg)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GetDcsAddDemandDataResponseCopyWith<$Res>  {
+  factory $GetDcsAddDemandDataResponseCopyWith(GetDcsAddDemandDataResponse value, $Res Function(GetDcsAddDemandDataResponse) _then) = _$GetDcsAddDemandDataResponseCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'Result') String? result,@JsonKey(name: 'GetDCSAddDemandData') List<DcsAddDemandDataItem>? demandDataList,@JsonKey(name: 'Error_Msg') String? errorMsg
+});
+
+
+
+
+}
+/// @nodoc
+class _$GetDcsAddDemandDataResponseCopyWithImpl<$Res>
+    implements $GetDcsAddDemandDataResponseCopyWith<$Res> {
+  _$GetDcsAddDemandDataResponseCopyWithImpl(this._self, this._then);
+
+  final GetDcsAddDemandDataResponse _self;
+  final $Res Function(GetDcsAddDemandDataResponse) _then;
+
+/// Create a copy of GetDcsAddDemandDataResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? result = freezed,Object? demandDataList = freezed,Object? errorMsg = freezed,}) {
+  return _then(_self.copyWith(
+result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as String?,demandDataList: freezed == demandDataList ? _self.demandDataList : demandDataList // ignore: cast_nullable_to_non_nullable
+as List<DcsAddDemandDataItem>?,errorMsg: freezed == errorMsg ? _self.errorMsg : errorMsg // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [GetDcsAddDemandDataResponse].
+extension GetDcsAddDemandDataResponsePatterns on GetDcsAddDemandDataResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _GetDcsAddDemandDataResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _GetDcsAddDemandDataResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _GetDcsAddDemandDataResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _GetDcsAddDemandDataResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _GetDcsAddDemandDataResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _GetDcsAddDemandDataResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'Result')  String? result, @JsonKey(name: 'GetDCSAddDemandData')  List<DcsAddDemandDataItem>? demandDataList, @JsonKey(name: 'Error_Msg')  String? errorMsg)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _GetDcsAddDemandDataResponse() when $default != null:
+return $default(_that.result,_that.demandDataList,_that.errorMsg);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'Result')  String? result, @JsonKey(name: 'GetDCSAddDemandData')  List<DcsAddDemandDataItem>? demandDataList, @JsonKey(name: 'Error_Msg')  String? errorMsg)  $default,) {final _that = this;
+switch (_that) {
+case _GetDcsAddDemandDataResponse():
+return $default(_that.result,_that.demandDataList,_that.errorMsg);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'Result')  String? result, @JsonKey(name: 'GetDCSAddDemandData')  List<DcsAddDemandDataItem>? demandDataList, @JsonKey(name: 'Error_Msg')  String? errorMsg)?  $default,) {final _that = this;
+switch (_that) {
+case _GetDcsAddDemandDataResponse() when $default != null:
+return $default(_that.result,_that.demandDataList,_that.errorMsg);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+@JsonSerializable(converters: asmxJsonConverters)
+class _GetDcsAddDemandDataResponse implements GetDcsAddDemandDataResponse {
+  const _GetDcsAddDemandDataResponse({@JsonKey(name: 'Result') this.result, @JsonKey(name: 'GetDCSAddDemandData') final  List<DcsAddDemandDataItem>? demandDataList, @JsonKey(name: 'Error_Msg') this.errorMsg}): _demandDataList = demandDataList;
+  factory _GetDcsAddDemandDataResponse.fromJson(Map<String, dynamic> json) => _$GetDcsAddDemandDataResponseFromJson(json);
+
+@override@JsonKey(name: 'Result') final  String? result;
+ final  List<DcsAddDemandDataItem>? _demandDataList;
+@override@JsonKey(name: 'GetDCSAddDemandData') List<DcsAddDemandDataItem>? get demandDataList {
+  final value = _demandDataList;
+  if (value == null) return null;
+  if (_demandDataList is EqualUnmodifiableListView) return _demandDataList;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+@override@JsonKey(name: 'Error_Msg') final  String? errorMsg;
+
+/// Create a copy of GetDcsAddDemandDataResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetDcsAddDemandDataResponseCopyWith<_GetDcsAddDemandDataResponse> get copyWith => __$GetDcsAddDemandDataResponseCopyWithImpl<_GetDcsAddDemandDataResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GetDcsAddDemandDataResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetDcsAddDemandDataResponse&&(identical(other.result, result) || other.result == result)&&const DeepCollectionEquality().equals(other._demandDataList, _demandDataList)&&(identical(other.errorMsg, errorMsg) || other.errorMsg == errorMsg));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,result,const DeepCollectionEquality().hash(_demandDataList),errorMsg);
+
+@override
+String toString() {
+  return 'GetDcsAddDemandDataResponse(result: $result, demandDataList: $demandDataList, errorMsg: $errorMsg)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GetDcsAddDemandDataResponseCopyWith<$Res> implements $GetDcsAddDemandDataResponseCopyWith<$Res> {
+  factory _$GetDcsAddDemandDataResponseCopyWith(_GetDcsAddDemandDataResponse value, $Res Function(_GetDcsAddDemandDataResponse) _then) = __$GetDcsAddDemandDataResponseCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'Result') String? result,@JsonKey(name: 'GetDCSAddDemandData') List<DcsAddDemandDataItem>? demandDataList,@JsonKey(name: 'Error_Msg') String? errorMsg
+});
+
+
+
+
+}
+/// @nodoc
+class __$GetDcsAddDemandDataResponseCopyWithImpl<$Res>
+    implements _$GetDcsAddDemandDataResponseCopyWith<$Res> {
+  __$GetDcsAddDemandDataResponseCopyWithImpl(this._self, this._then);
+
+  final _GetDcsAddDemandDataResponse _self;
+  final $Res Function(_GetDcsAddDemandDataResponse) _then;
+
+/// Create a copy of GetDcsAddDemandDataResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? result = freezed,Object? demandDataList = freezed,Object? errorMsg = freezed,}) {
+  return _then(_GetDcsAddDemandDataResponse(
+result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as String?,demandDataList: freezed == demandDataList ? _self._demandDataList : demandDataList // ignore: cast_nullable_to_non_nullable
+as List<DcsAddDemandDataItem>?,errorMsg: freezed == errorMsg ? _self.errorMsg : errorMsg // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$DcsAddDemandDataItem {
+
+@JsonKey(name: 'ItemCode') String? get itemCode;@JsonKey(name: 'ItemDesc') String? get itemDesc;@JsonKey(name: 'Short_Description') String? get shortDescription;@JsonKey(name: 'UOM') String? get uom;@JsonKey(name: 'Rate') dynamic get rate;@JsonKey(name: 'PriceCode') dynamic get priceCode;@JsonKey(name: 'Qty') dynamic get qty;@JsonKey(name: 'Amount') dynamic get amount;@JsonKey(name: 'DemandPK_Id') dynamic get demandPKId;@JsonKey(name: 'Status') dynamic get status;@JsonKey(name: 'Approve_Qty') dynamic get approveQty;@JsonKey(name: 'ImageUrl') String? get imageUrl;@JsonKey(name: 'Result') String? get result;
+/// Create a copy of DcsAddDemandDataItem
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DcsAddDemandDataItemCopyWith<DcsAddDemandDataItem> get copyWith => _$DcsAddDemandDataItemCopyWithImpl<DcsAddDemandDataItem>(this as DcsAddDemandDataItem, _$identity);
+
+  /// Serializes this DcsAddDemandDataItem to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DcsAddDemandDataItem&&(identical(other.itemCode, itemCode) || other.itemCode == itemCode)&&(identical(other.itemDesc, itemDesc) || other.itemDesc == itemDesc)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.uom, uom) || other.uom == uom)&&const DeepCollectionEquality().equals(other.rate, rate)&&const DeepCollectionEquality().equals(other.priceCode, priceCode)&&const DeepCollectionEquality().equals(other.qty, qty)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.demandPKId, demandPKId)&&const DeepCollectionEquality().equals(other.status, status)&&const DeepCollectionEquality().equals(other.approveQty, approveQty)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.result, result) || other.result == result));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,itemCode,itemDesc,shortDescription,uom,const DeepCollectionEquality().hash(rate),const DeepCollectionEquality().hash(priceCode),const DeepCollectionEquality().hash(qty),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(demandPKId),const DeepCollectionEquality().hash(status),const DeepCollectionEquality().hash(approveQty),imageUrl,result);
+
+@override
+String toString() {
+  return 'DcsAddDemandDataItem(itemCode: $itemCode, itemDesc: $itemDesc, shortDescription: $shortDescription, uom: $uom, rate: $rate, priceCode: $priceCode, qty: $qty, amount: $amount, demandPKId: $demandPKId, status: $status, approveQty: $approveQty, imageUrl: $imageUrl, result: $result)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DcsAddDemandDataItemCopyWith<$Res>  {
+  factory $DcsAddDemandDataItemCopyWith(DcsAddDemandDataItem value, $Res Function(DcsAddDemandDataItem) _then) = _$DcsAddDemandDataItemCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'ItemCode') String? itemCode,@JsonKey(name: 'ItemDesc') String? itemDesc,@JsonKey(name: 'Short_Description') String? shortDescription,@JsonKey(name: 'UOM') String? uom,@JsonKey(name: 'Rate') dynamic rate,@JsonKey(name: 'PriceCode') dynamic priceCode,@JsonKey(name: 'Qty') dynamic qty,@JsonKey(name: 'Amount') dynamic amount,@JsonKey(name: 'DemandPK_Id') dynamic demandPKId,@JsonKey(name: 'Status') dynamic status,@JsonKey(name: 'Approve_Qty') dynamic approveQty,@JsonKey(name: 'ImageUrl') String? imageUrl,@JsonKey(name: 'Result') String? result
+});
+
+
+
+
+}
+/// @nodoc
+class _$DcsAddDemandDataItemCopyWithImpl<$Res>
+    implements $DcsAddDemandDataItemCopyWith<$Res> {
+  _$DcsAddDemandDataItemCopyWithImpl(this._self, this._then);
+
+  final DcsAddDemandDataItem _self;
+  final $Res Function(DcsAddDemandDataItem) _then;
+
+/// Create a copy of DcsAddDemandDataItem
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? itemCode = freezed,Object? itemDesc = freezed,Object? shortDescription = freezed,Object? uom = freezed,Object? rate = freezed,Object? priceCode = freezed,Object? qty = freezed,Object? amount = freezed,Object? demandPKId = freezed,Object? status = freezed,Object? approveQty = freezed,Object? imageUrl = freezed,Object? result = freezed,}) {
+  return _then(_self.copyWith(
+itemCode: freezed == itemCode ? _self.itemCode : itemCode // ignore: cast_nullable_to_non_nullable
+as String?,itemDesc: freezed == itemDesc ? _self.itemDesc : itemDesc // ignore: cast_nullable_to_non_nullable
+as String?,shortDescription: freezed == shortDescription ? _self.shortDescription : shortDescription // ignore: cast_nullable_to_non_nullable
+as String?,uom: freezed == uom ? _self.uom : uom // ignore: cast_nullable_to_non_nullable
+as String?,rate: freezed == rate ? _self.rate : rate // ignore: cast_nullable_to_non_nullable
+as dynamic,priceCode: freezed == priceCode ? _self.priceCode : priceCode // ignore: cast_nullable_to_non_nullable
+as dynamic,qty: freezed == qty ? _self.qty : qty // ignore: cast_nullable_to_non_nullable
+as dynamic,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as dynamic,demandPKId: freezed == demandPKId ? _self.demandPKId : demandPKId // ignore: cast_nullable_to_non_nullable
+as dynamic,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as dynamic,approveQty: freezed == approveQty ? _self.approveQty : approveQty // ignore: cast_nullable_to_non_nullable
+as dynamic,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [DcsAddDemandDataItem].
+extension DcsAddDemandDataItemPatterns on DcsAddDemandDataItem {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _DcsAddDemandDataItem value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _DcsAddDemandDataItem() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _DcsAddDemandDataItem value)  $default,){
+final _that = this;
+switch (_that) {
+case _DcsAddDemandDataItem():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _DcsAddDemandDataItem value)?  $default,){
+final _that = this;
+switch (_that) {
+case _DcsAddDemandDataItem() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'ItemCode')  String? itemCode, @JsonKey(name: 'ItemDesc')  String? itemDesc, @JsonKey(name: 'Short_Description')  String? shortDescription, @JsonKey(name: 'UOM')  String? uom, @JsonKey(name: 'Rate')  dynamic rate, @JsonKey(name: 'PriceCode')  dynamic priceCode, @JsonKey(name: 'Qty')  dynamic qty, @JsonKey(name: 'Amount')  dynamic amount, @JsonKey(name: 'DemandPK_Id')  dynamic demandPKId, @JsonKey(name: 'Status')  dynamic status, @JsonKey(name: 'Approve_Qty')  dynamic approveQty, @JsonKey(name: 'ImageUrl')  String? imageUrl, @JsonKey(name: 'Result')  String? result)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _DcsAddDemandDataItem() when $default != null:
+return $default(_that.itemCode,_that.itemDesc,_that.shortDescription,_that.uom,_that.rate,_that.priceCode,_that.qty,_that.amount,_that.demandPKId,_that.status,_that.approveQty,_that.imageUrl,_that.result);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'ItemCode')  String? itemCode, @JsonKey(name: 'ItemDesc')  String? itemDesc, @JsonKey(name: 'Short_Description')  String? shortDescription, @JsonKey(name: 'UOM')  String? uom, @JsonKey(name: 'Rate')  dynamic rate, @JsonKey(name: 'PriceCode')  dynamic priceCode, @JsonKey(name: 'Qty')  dynamic qty, @JsonKey(name: 'Amount')  dynamic amount, @JsonKey(name: 'DemandPK_Id')  dynamic demandPKId, @JsonKey(name: 'Status')  dynamic status, @JsonKey(name: 'Approve_Qty')  dynamic approveQty, @JsonKey(name: 'ImageUrl')  String? imageUrl, @JsonKey(name: 'Result')  String? result)  $default,) {final _that = this;
+switch (_that) {
+case _DcsAddDemandDataItem():
+return $default(_that.itemCode,_that.itemDesc,_that.shortDescription,_that.uom,_that.rate,_that.priceCode,_that.qty,_that.amount,_that.demandPKId,_that.status,_that.approveQty,_that.imageUrl,_that.result);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'ItemCode')  String? itemCode, @JsonKey(name: 'ItemDesc')  String? itemDesc, @JsonKey(name: 'Short_Description')  String? shortDescription, @JsonKey(name: 'UOM')  String? uom, @JsonKey(name: 'Rate')  dynamic rate, @JsonKey(name: 'PriceCode')  dynamic priceCode, @JsonKey(name: 'Qty')  dynamic qty, @JsonKey(name: 'Amount')  dynamic amount, @JsonKey(name: 'DemandPK_Id')  dynamic demandPKId, @JsonKey(name: 'Status')  dynamic status, @JsonKey(name: 'Approve_Qty')  dynamic approveQty, @JsonKey(name: 'ImageUrl')  String? imageUrl, @JsonKey(name: 'Result')  String? result)?  $default,) {final _that = this;
+switch (_that) {
+case _DcsAddDemandDataItem() when $default != null:
+return $default(_that.itemCode,_that.itemDesc,_that.shortDescription,_that.uom,_that.rate,_that.priceCode,_that.qty,_that.amount,_that.demandPKId,_that.status,_that.approveQty,_that.imageUrl,_that.result);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+@JsonSerializable(converters: asmxJsonConverters)
+class _DcsAddDemandDataItem implements DcsAddDemandDataItem {
+  const _DcsAddDemandDataItem({@JsonKey(name: 'ItemCode') this.itemCode, @JsonKey(name: 'ItemDesc') this.itemDesc, @JsonKey(name: 'Short_Description') this.shortDescription, @JsonKey(name: 'UOM') this.uom, @JsonKey(name: 'Rate') this.rate, @JsonKey(name: 'PriceCode') this.priceCode, @JsonKey(name: 'Qty') this.qty, @JsonKey(name: 'Amount') this.amount, @JsonKey(name: 'DemandPK_Id') this.demandPKId, @JsonKey(name: 'Status') this.status, @JsonKey(name: 'Approve_Qty') this.approveQty, @JsonKey(name: 'ImageUrl') this.imageUrl, @JsonKey(name: 'Result') this.result});
+  factory _DcsAddDemandDataItem.fromJson(Map<String, dynamic> json) => _$DcsAddDemandDataItemFromJson(json);
+
+@override@JsonKey(name: 'ItemCode') final  String? itemCode;
+@override@JsonKey(name: 'ItemDesc') final  String? itemDesc;
+@override@JsonKey(name: 'Short_Description') final  String? shortDescription;
+@override@JsonKey(name: 'UOM') final  String? uom;
+@override@JsonKey(name: 'Rate') final  dynamic rate;
+@override@JsonKey(name: 'PriceCode') final  dynamic priceCode;
+@override@JsonKey(name: 'Qty') final  dynamic qty;
+@override@JsonKey(name: 'Amount') final  dynamic amount;
+@override@JsonKey(name: 'DemandPK_Id') final  dynamic demandPKId;
+@override@JsonKey(name: 'Status') final  dynamic status;
+@override@JsonKey(name: 'Approve_Qty') final  dynamic approveQty;
+@override@JsonKey(name: 'ImageUrl') final  String? imageUrl;
+@override@JsonKey(name: 'Result') final  String? result;
+
+/// Create a copy of DcsAddDemandDataItem
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DcsAddDemandDataItemCopyWith<_DcsAddDemandDataItem> get copyWith => __$DcsAddDemandDataItemCopyWithImpl<_DcsAddDemandDataItem>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$DcsAddDemandDataItemToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DcsAddDemandDataItem&&(identical(other.itemCode, itemCode) || other.itemCode == itemCode)&&(identical(other.itemDesc, itemDesc) || other.itemDesc == itemDesc)&&(identical(other.shortDescription, shortDescription) || other.shortDescription == shortDescription)&&(identical(other.uom, uom) || other.uom == uom)&&const DeepCollectionEquality().equals(other.rate, rate)&&const DeepCollectionEquality().equals(other.priceCode, priceCode)&&const DeepCollectionEquality().equals(other.qty, qty)&&const DeepCollectionEquality().equals(other.amount, amount)&&const DeepCollectionEquality().equals(other.demandPKId, demandPKId)&&const DeepCollectionEquality().equals(other.status, status)&&const DeepCollectionEquality().equals(other.approveQty, approveQty)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.result, result) || other.result == result));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,itemCode,itemDesc,shortDescription,uom,const DeepCollectionEquality().hash(rate),const DeepCollectionEquality().hash(priceCode),const DeepCollectionEquality().hash(qty),const DeepCollectionEquality().hash(amount),const DeepCollectionEquality().hash(demandPKId),const DeepCollectionEquality().hash(status),const DeepCollectionEquality().hash(approveQty),imageUrl,result);
+
+@override
+String toString() {
+  return 'DcsAddDemandDataItem(itemCode: $itemCode, itemDesc: $itemDesc, shortDescription: $shortDescription, uom: $uom, rate: $rate, priceCode: $priceCode, qty: $qty, amount: $amount, demandPKId: $demandPKId, status: $status, approveQty: $approveQty, imageUrl: $imageUrl, result: $result)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DcsAddDemandDataItemCopyWith<$Res> implements $DcsAddDemandDataItemCopyWith<$Res> {
+  factory _$DcsAddDemandDataItemCopyWith(_DcsAddDemandDataItem value, $Res Function(_DcsAddDemandDataItem) _then) = __$DcsAddDemandDataItemCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'ItemCode') String? itemCode,@JsonKey(name: 'ItemDesc') String? itemDesc,@JsonKey(name: 'Short_Description') String? shortDescription,@JsonKey(name: 'UOM') String? uom,@JsonKey(name: 'Rate') dynamic rate,@JsonKey(name: 'PriceCode') dynamic priceCode,@JsonKey(name: 'Qty') dynamic qty,@JsonKey(name: 'Amount') dynamic amount,@JsonKey(name: 'DemandPK_Id') dynamic demandPKId,@JsonKey(name: 'Status') dynamic status,@JsonKey(name: 'Approve_Qty') dynamic approveQty,@JsonKey(name: 'ImageUrl') String? imageUrl,@JsonKey(name: 'Result') String? result
+});
+
+
+
+
+}
+/// @nodoc
+class __$DcsAddDemandDataItemCopyWithImpl<$Res>
+    implements _$DcsAddDemandDataItemCopyWith<$Res> {
+  __$DcsAddDemandDataItemCopyWithImpl(this._self, this._then);
+
+  final _DcsAddDemandDataItem _self;
+  final $Res Function(_DcsAddDemandDataItem) _then;
+
+/// Create a copy of DcsAddDemandDataItem
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? itemCode = freezed,Object? itemDesc = freezed,Object? shortDescription = freezed,Object? uom = freezed,Object? rate = freezed,Object? priceCode = freezed,Object? qty = freezed,Object? amount = freezed,Object? demandPKId = freezed,Object? status = freezed,Object? approveQty = freezed,Object? imageUrl = freezed,Object? result = freezed,}) {
+  return _then(_DcsAddDemandDataItem(
+itemCode: freezed == itemCode ? _self.itemCode : itemCode // ignore: cast_nullable_to_non_nullable
+as String?,itemDesc: freezed == itemDesc ? _self.itemDesc : itemDesc // ignore: cast_nullable_to_non_nullable
+as String?,shortDescription: freezed == shortDescription ? _self.shortDescription : shortDescription // ignore: cast_nullable_to_non_nullable
+as String?,uom: freezed == uom ? _self.uom : uom // ignore: cast_nullable_to_non_nullable
+as String?,rate: freezed == rate ? _self.rate : rate // ignore: cast_nullable_to_non_nullable
+as dynamic,priceCode: freezed == priceCode ? _self.priceCode : priceCode // ignore: cast_nullable_to_non_nullable
+as dynamic,qty: freezed == qty ? _self.qty : qty // ignore: cast_nullable_to_non_nullable
+as dynamic,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as dynamic,demandPKId: freezed == demandPKId ? _self.demandPKId : demandPKId // ignore: cast_nullable_to_non_nullable
+as dynamic,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as dynamic,approveQty: freezed == approveQty ? _self.approveQty : approveQty // ignore: cast_nullable_to_non_nullable
+as dynamic,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$SaveDcsAddDemandResponse {
+
+@JsonKey(name: 'Result') String? get result;@JsonKey(name: 'Response') String? get response;@JsonKey(name: 'Error') String? get error;
+/// Create a copy of SaveDcsAddDemandResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SaveDcsAddDemandResponseCopyWith<SaveDcsAddDemandResponse> get copyWith => _$SaveDcsAddDemandResponseCopyWithImpl<SaveDcsAddDemandResponse>(this as SaveDcsAddDemandResponse, _$identity);
+
+  /// Serializes this SaveDcsAddDemandResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SaveDcsAddDemandResponse&&(identical(other.result, result) || other.result == result)&&(identical(other.response, response) || other.response == response)&&(identical(other.error, error) || other.error == error));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,result,response,error);
+
+@override
+String toString() {
+  return 'SaveDcsAddDemandResponse(result: $result, response: $response, error: $error)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SaveDcsAddDemandResponseCopyWith<$Res>  {
+  factory $SaveDcsAddDemandResponseCopyWith(SaveDcsAddDemandResponse value, $Res Function(SaveDcsAddDemandResponse) _then) = _$SaveDcsAddDemandResponseCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'Result') String? result,@JsonKey(name: 'Response') String? response,@JsonKey(name: 'Error') String? error
+});
+
+
+
+
+}
+/// @nodoc
+class _$SaveDcsAddDemandResponseCopyWithImpl<$Res>
+    implements $SaveDcsAddDemandResponseCopyWith<$Res> {
+  _$SaveDcsAddDemandResponseCopyWithImpl(this._self, this._then);
+
+  final SaveDcsAddDemandResponse _self;
+  final $Res Function(SaveDcsAddDemandResponse) _then;
+
+/// Create a copy of SaveDcsAddDemandResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? result = freezed,Object? response = freezed,Object? error = freezed,}) {
+  return _then(_self.copyWith(
+result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as String?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SaveDcsAddDemandResponse].
+extension SaveDcsAddDemandResponsePatterns on SaveDcsAddDemandResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SaveDcsAddDemandResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SaveDcsAddDemandResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SaveDcsAddDemandResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _SaveDcsAddDemandResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SaveDcsAddDemandResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SaveDcsAddDemandResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'Result')  String? result, @JsonKey(name: 'Response')  String? response, @JsonKey(name: 'Error')  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SaveDcsAddDemandResponse() when $default != null:
+return $default(_that.result,_that.response,_that.error);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'Result')  String? result, @JsonKey(name: 'Response')  String? response, @JsonKey(name: 'Error')  String? error)  $default,) {final _that = this;
+switch (_that) {
+case _SaveDcsAddDemandResponse():
+return $default(_that.result,_that.response,_that.error);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'Result')  String? result, @JsonKey(name: 'Response')  String? response, @JsonKey(name: 'Error')  String? error)?  $default,) {final _that = this;
+switch (_that) {
+case _SaveDcsAddDemandResponse() when $default != null:
+return $default(_that.result,_that.response,_that.error);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+@JsonSerializable(converters: asmxJsonConverters)
+class _SaveDcsAddDemandResponse implements SaveDcsAddDemandResponse {
+  const _SaveDcsAddDemandResponse({@JsonKey(name: 'Result') this.result, @JsonKey(name: 'Response') this.response, @JsonKey(name: 'Error') this.error});
+  factory _SaveDcsAddDemandResponse.fromJson(Map<String, dynamic> json) => _$SaveDcsAddDemandResponseFromJson(json);
+
+@override@JsonKey(name: 'Result') final  String? result;
+@override@JsonKey(name: 'Response') final  String? response;
+@override@JsonKey(name: 'Error') final  String? error;
+
+/// Create a copy of SaveDcsAddDemandResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SaveDcsAddDemandResponseCopyWith<_SaveDcsAddDemandResponse> get copyWith => __$SaveDcsAddDemandResponseCopyWithImpl<_SaveDcsAddDemandResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SaveDcsAddDemandResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SaveDcsAddDemandResponse&&(identical(other.result, result) || other.result == result)&&(identical(other.response, response) || other.response == response)&&(identical(other.error, error) || other.error == error));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,result,response,error);
+
+@override
+String toString() {
+  return 'SaveDcsAddDemandResponse(result: $result, response: $response, error: $error)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SaveDcsAddDemandResponseCopyWith<$Res> implements $SaveDcsAddDemandResponseCopyWith<$Res> {
+  factory _$SaveDcsAddDemandResponseCopyWith(_SaveDcsAddDemandResponse value, $Res Function(_SaveDcsAddDemandResponse) _then) = __$SaveDcsAddDemandResponseCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'Result') String? result,@JsonKey(name: 'Response') String? response,@JsonKey(name: 'Error') String? error
+});
+
+
+
+
+}
+/// @nodoc
+class __$SaveDcsAddDemandResponseCopyWithImpl<$Res>
+    implements _$SaveDcsAddDemandResponseCopyWith<$Res> {
+  __$SaveDcsAddDemandResponseCopyWithImpl(this._self, this._then);
+
+  final _SaveDcsAddDemandResponse _self;
+  final $Res Function(_SaveDcsAddDemandResponse) _then;
+
+/// Create a copy of SaveDcsAddDemandResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? result = freezed,Object? response = freezed,Object? error = freezed,}) {
+  return _then(_SaveDcsAddDemandResponse(
+result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as String?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

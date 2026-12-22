@@ -9,11 +9,22 @@ import '../../domain/repositories/farmer_registration_repository.dart';
 import 'farmer_list_providers.dart';
 
 class FarmerFormArgs {
-  const FarmerFormArgs({required this.isFrom, this.mpCode = ''});
+  const FarmerFormArgs({
+    required this.isFrom,
+    this.mpCode = '',
+    this.janVerify = '',
+    this.janAcc = '',
+    this.janIfsc = '',
+    this.janBankName = '',
+  });
 
   /// Native: `plus` = create, `click` = edit.
   final String isFrom;
   final String mpCode;
+  final String janVerify;
+  final String janAcc;
+  final String janIfsc;
+  final String janBankName;
 
   bool get isEdit => isFrom == 'click';
 
@@ -22,10 +33,21 @@ class FarmerFormArgs {
       identical(this, other) ||
       other is FarmerFormArgs &&
           isFrom == other.isFrom &&
-          mpCode == other.mpCode;
+          mpCode == other.mpCode &&
+          janVerify == other.janVerify &&
+          janAcc == other.janAcc &&
+          janIfsc == other.janIfsc &&
+          janBankName == other.janBankName;
 
   @override
-  int get hashCode => Object.hash(isFrom, mpCode);
+  int get hashCode => Object.hash(
+        isFrom,
+        mpCode,
+        janVerify,
+        janAcc,
+        janIfsc,
+        janBankName,
+      );
 }
 
 class FarmerFormState {
@@ -35,6 +57,7 @@ class FarmerFormState {
     this.lockUploader = false,
     this.janMandatory = false,
     this.bankLocked = false,
+    this.isJanAadharLocked = false,
     this.mpUploaderCode = '',
     this.mpName = '',
     this.mpNameHindi = '',
@@ -42,6 +65,10 @@ class FarmerFormState {
     this.gender = 'M',
     this.age = '',
     this.janAadhar = '',
+    this.janVerify = '',
+    this.janAcc = '',
+    this.janIfsc = '',
+    this.janBankName = '',
     this.mobile = '',
     this.address = '',
     this.aadhar = '',
@@ -75,6 +102,7 @@ class FarmerFormState {
   final bool lockUploader;
   final bool janMandatory;
   final bool bankLocked;
+  final bool isJanAadharLocked;
   final String mpUploaderCode;
   final String mpName;
   final String mpNameHindi;
@@ -82,6 +110,10 @@ class FarmerFormState {
   final String gender;
   final String age;
   final String janAadhar;
+  final String janVerify;
+  final String janAcc;
+  final String janIfsc;
+  final String janBankName;
   final String mobile;
   final String address;
   final String aadhar;
@@ -115,6 +147,7 @@ class FarmerFormState {
     bool? lockUploader,
     bool? janMandatory,
     bool? bankLocked,
+    bool? isJanAadharLocked,
     String? mpUploaderCode,
     String? mpName,
     String? mpNameHindi,
@@ -122,6 +155,10 @@ class FarmerFormState {
     String? gender,
     String? age,
     String? janAadhar,
+    String? janVerify,
+    String? janAcc,
+    String? janIfsc,
+    String? janBankName,
     String? mobile,
     String? address,
     String? aadhar,
@@ -156,6 +193,7 @@ class FarmerFormState {
       lockUploader: lockUploader ?? this.lockUploader,
       janMandatory: janMandatory ?? this.janMandatory,
       bankLocked: bankLocked ?? this.bankLocked,
+      isJanAadharLocked: isJanAadharLocked ?? this.isJanAadharLocked,
       mpUploaderCode: mpUploaderCode ?? this.mpUploaderCode,
       mpName: mpName ?? this.mpName,
       mpNameHindi: mpNameHindi ?? this.mpNameHindi,
@@ -163,6 +201,10 @@ class FarmerFormState {
       gender: gender ?? this.gender,
       age: age ?? this.age,
       janAadhar: janAadhar ?? this.janAadhar,
+      janVerify: janVerify ?? this.janVerify,
+      janAcc: janAcc ?? this.janAcc,
+      janIfsc: janIfsc ?? this.janIfsc,
+      janBankName: janBankName ?? this.janBankName,
       mobile: mobile ?? this.mobile,
       address: address ?? this.address,
       aadhar: aadhar ?? this.aadhar,
@@ -195,8 +237,8 @@ class FarmerFormState {
 
 final farmerFormControllerProvider = StateNotifierProvider.autoDispose
     .family<FarmerFormController, FarmerFormState, FarmerFormArgs>((ref, args) {
-      return FarmerFormController(ref, args);
-    });
+  return FarmerFormController(ref, args);
+});
 
 class FarmerFormController extends StateNotifier<FarmerFormState> {
   FarmerFormController(this._ref, this.args) : super(const FarmerFormState()) {
@@ -209,6 +251,14 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
   FarmerRegistrationRepository get _repo =>
       _ref.read(farmerRegistrationRepositoryProvider);
 
+  static String _formatJanVerify(String? value) {
+    if (value == null || value.trim().isEmpty) return '';
+    final trimmed = value.trim().toUpperCase();
+    if (trimmed == 'Y' || trimmed == '1' || trimmed == 'YES') return 'Yes';
+    if (trimmed == 'N' || trimmed == '0' || trimmed == 'NO') return 'No';
+    return value;
+  }
+
   Future<void> load() async {
     state = state.copyWith(isLoading: true, clearMessage: true);
     try {
@@ -219,6 +269,24 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
 
       final masters = await _repo.loadMasterBundles();
       final flags = await _repo.loadFixedFlags();
+
+      final prefs = _ref.read(prefsServiceProvider);
+      final defaultZoneCode = prefs.zoneCode;
+      final defaultZoneName = prefs.zoneName;
+
+      String selectedZoneCode = '';
+      if (!args.isEdit) {
+        if (defaultZoneCode.isNotEmpty || defaultZoneName.isNotEmpty) {
+          final matched = masters.zones.where(
+            (o) => o.code == defaultZoneCode || o.name == defaultZoneName,
+          );
+          if (matched.isNotEmpty) {
+            selectedZoneCode = matched.first.code ?? defaultZoneCode;
+          } else {
+            selectedZoneCode = defaultZoneCode;
+          }
+        }
+      }
 
       state = state.copyWith(
         isLoading: false,
@@ -232,10 +300,31 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
         panchayatOptions: masters.panchayats,
         samitiOptions: masters.samitis,
         vidhanOptions: masters.vidhans,
+        zoneCode: selectedZoneCode.isNotEmpty ? selectedZoneCode : state.zoneCode,
       );
 
       if (detail != null) {
         final bankLocked = (detail.isDbtDone ?? '').toLowerCase() == 'true';
+        final apiVerify = detail.janVerified1 ??
+            (detail.janVerified == '1'
+                ? 'Y'
+                : (detail.janVerified == '0' ? 'N' : ''));
+        final rawVerify =
+            apiVerify.isNotEmpty ? apiVerify : args.janVerify;
+        final formattedVerify = _formatJanVerify(rawVerify);
+        final isJanAadharLocked = formattedVerify.toLowerCase() == 'yes';
+
+        final finalAcc = (detail.jaAcc != null && detail.jaAcc!.isNotEmpty)
+            ? detail.jaAcc!
+            : args.janAcc;
+        final finalIfsc = (detail.jaIfsc != null && detail.jaIfsc!.isNotEmpty)
+            ? detail.jaIfsc!
+            : args.janIfsc;
+        final finalBankName =
+            (detail.jaBankName != null && detail.jaBankName!.isNotEmpty)
+                ? detail.jaBankName!
+                : args.janBankName;
+
         state = state.copyWith(
           mpUploaderCode: detail.mpCodeVlcUploader ?? '',
           mpName: detail.mpName ?? '',
@@ -244,6 +333,11 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
           gender: (detail.gender == 'F') ? 'F' : 'M',
           age: detail.age ?? '',
           janAadhar: detail.janAadharNo ?? '',
+          janVerify: formattedVerify,
+          janAcc: finalAcc,
+          janIfsc: finalIfsc,
+          janBankName: finalBankName,
+          isJanAadharLocked: isJanAadharLocked,
           mobile: detail.telphone ?? '',
           address: detail.add1 ?? '',
           aadhar: detail.aadharNo ?? '',
@@ -261,11 +355,20 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
           samitiCode: detail.panchayatSamitiCode ?? '',
           vidhanCode: detail.vidhanSabhaCode ?? '',
         );
+      } else if (!args.isEdit) {
+        final formattedVerify = _formatJanVerify(args.janVerify);
+        final isJanAadharLocked = formattedVerify.toLowerCase() == 'yes';
+        state = state.copyWith(
+          janVerify: formattedVerify,
+          janAcc: args.janAcc,
+          janIfsc: args.janIfsc,
+          janBankName: args.janBankName,
+          isJanAadharLocked: isJanAadharLocked,
+        );
       }
     } catch (e) {
-      final failure = (e is Failure
-          ? e
-          : ErrorHandler.mapExceptionToFailure(e));
+      final failure =
+          (e is Failure ? e : ErrorHandler.mapExceptionToFailure(e));
       state = state.copyWith(
         isLoading: false,
         message: failure.message,
@@ -282,6 +385,10 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
     String? gender,
     String? age,
     String? janAadhar,
+    String? janVerify,
+    String? janAcc,
+    String? janIfsc,
+    String? janBankName,
     String? mobile,
     String? address,
     String? aadhar,
@@ -306,6 +413,10 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
       gender: gender,
       age: age,
       janAadhar: janAadhar,
+      janVerify: janVerify,
+      janAcc: janAcc,
+      janIfsc: janIfsc,
+      janBankName: janBankName,
       mobile: mobile,
       address: address,
       aadhar: aadhar,
@@ -345,9 +456,8 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
         );
       }
     } catch (e) {
-      final failure = (e is Failure
-          ? e
-          : ErrorHandler.mapExceptionToFailure(e));
+      final failure =
+          (e is Failure ? e : ErrorHandler.mapExceptionToFailure(e));
       state = state.copyWith(message: failure.message, isError: true);
     }
   }
@@ -395,9 +505,8 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
     }
     state = state.copyWith(isBusy: true, clearMessage: true);
     try {
-      final device = await _ref
-          .read(deviceIdentityServiceProvider)
-          .getIdentity();
+      final device =
+          await _ref.read(deviceIdentityServiceProvider).getIdentity();
       final loc = await _location();
       final saveError = await _repo.saveMasterData(
         FarmerSaveRequest(
@@ -446,9 +555,8 @@ class FarmerFormController extends StateNotifier<FarmerFormState> {
         isError: false,
       );
     } catch (e) {
-      final failure = (e is Failure
-          ? e
-          : ErrorHandler.mapExceptionToFailure(e));
+      final failure =
+          (e is Failure ? e : ErrorHandler.mapExceptionToFailure(e));
       state = state.copyWith(
         isBusy: false,
         message: failure.message,

@@ -35,6 +35,17 @@ abstract class DcsDemandRemoteDataSource {
     required String pkId,
     required List<Map<String, dynamic>> jsonData,
   });
+
+  Future<GetDcsAddDemandDataResponse> getDcsAddDemandData({
+    required String vendorCode,
+    required String date,
+  });
+
+  Future<SaveDcsAddDemandResponse> saveDcsAddDemandData({
+    required String vendorCode,
+    required String date,
+    required List<Map<String, dynamic>> jsonData,
+  });
 }
 
 class DcsDemandRemoteDataSourceImpl implements DcsDemandRemoteDataSource {
@@ -133,5 +144,31 @@ class DcsDemandRemoteDataSourceImpl implements DcsDemandRemoteDataSource {
       'JSonData': jsonEncode(jsonData),
     });
     return DcsDemandSaveResponse.fromJson(data);
+  }
+
+  @override
+  Future<GetDcsAddDemandDataResponse> getDcsAddDemandData({
+    required String vendorCode,
+    required String date,
+  }) async {
+    final data = await _post(ApiEndpoints.getDcsAddDemandData, {
+      'strVendorCode': vendorCode,
+      'strDate': date,
+    });
+    return GetDcsAddDemandDataResponse.fromJson(data);
+  }
+
+  @override
+  Future<SaveDcsAddDemandResponse> saveDcsAddDemandData({
+    required String vendorCode,
+    required String date,
+    required List<Map<String, dynamic>> jsonData,
+  }) async {
+    final data = await _post(ApiEndpoints.dcsAddDemandSaveData, {
+      'strVendorCode': vendorCode,
+      'strDate': date,
+      'JSonData': jsonEncode(jsonData),
+    });
+    return SaveDcsAddDemandResponse.fromJson(data);
   }
 }

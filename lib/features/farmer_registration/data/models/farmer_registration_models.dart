@@ -36,7 +36,8 @@ abstract class FarmerListItem with _$FarmerListItem {
     @JsonKey(name: 'JA_bankName') String? jaBankName,
     @JsonKey(name: 'JA_mobile') String? jaMobile,
     @JsonKey(name: 'JA_ifsc') String? jaIfsc,
-    @JsonKey(name: 'Jan_Aadhar_No_Verified1') String? janVerified,
+    @JsonKey(name: 'Jan_Aadhar_No_Verified1') String? janVerified1,
+    @JsonKey(name: 'Jan_Aadhar_No_Verified') String? janVerified,
     @JsonKey(name: 'Result') String? result,
   }) = _FarmerListItem;
 
@@ -93,6 +94,11 @@ abstract class FarmerDetailItem with _$FarmerDetailItem {
     @JsonKey(name: 'Zone_Code') String? zoneCode,
     @JsonKey(name: 'CAST_CATEGORY_NAME') String? castCategoryName,
     @JsonKey(name: 'Jan_Aadhar_No') String? janAadharNo,
+    @JsonKey(name: 'Jan_Aadhar_No_Verified1') String? janVerified1,
+    @JsonKey(name: 'Jan_Aadhar_No_Verified') String? janVerified,
+    @JsonKey(name: 'JA_acc') String? jaAcc,
+    @JsonKey(name: 'JA_ifsc') String? jaIfsc,
+    @JsonKey(name: 'JA_bankName') String? jaBankName,
   }) = _FarmerDetailItem;
 
   factory FarmerDetailItem.fromJson(Map<String, dynamic> json) =>

@@ -42,8 +42,7 @@ class DcsDemandExporter {
         l10n.itemDescription,
         l10n.uom,
         l10n.qty,
-        l10n.rate,
-        l10n.amount,
+        l10n.approveQty,
         l10n.status,
       ]),
     );
@@ -55,8 +54,7 @@ class DcsDemandExporter {
           CsvLabels.cell(row.itemDescription),
           CsvLabels.cell(row.uom),
           CsvLabels.cell('${row.qty ?? ''}'),
-          CsvLabels.cell('${row.rate ?? ''}'),
-          CsvLabels.cell('${row.amount ?? ''}'),
+          CsvLabels.cell('${row.approveQty ?? ''}'),
           CsvLabels.cell('${row.status ?? ''}'),
         ].join(','),
       );

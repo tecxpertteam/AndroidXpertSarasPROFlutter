@@ -37,7 +37,7 @@ import '../../features/service_request/presentation/screens/service_request_list
 import '../../features/cattle/presentation/screens/cattle_detail_screen.dart';
 import '../../features/cattle/presentation/screens/cattle_register_screen.dart';
 import '../../features/dcs_demand/presentation/providers/dcs_demand_providers.dart';
-import '../../features/dcs_demand/presentation/screens/dcs_approved_demand_screen.dart';
+// import '../../features/dcs_demand/presentation/screens/dcs_approved_demand_screen.dart';
 import '../../features/dcs_demand/presentation/screens/dcs_demand_form_screen.dart';
 import '../../features/dcs_demand/presentation/screens/dcs_demand_list_screen.dart';
 import '../../features/bmc_truck_sheet/presentation/screens/bmc_truck_sheet_screen.dart';
@@ -53,6 +53,7 @@ import '../../features/farmer_profile/presentation/screens/farmer_profile_screen
 import '../../features/transporter_bmc_report/presentation/screens/transporter_bmc_report_screen.dart';
 import '../../features/milk_bill_print/presentation/screens/milk_bill_print_screen.dart';
 import '../../features/dcs_sale_bill_print/presentation/screens/dcs_sale_bill_print_screen.dart';
+import '../../features/transporter_bill_print/presentation/screens/transporter_bill_print_screen.dart';
 import '../../features/tanker_testing_report/presentation/screens/tanker_testing_screen.dart';
 import '../../features/track_tanker/presentation/screens/track_tanker_screen.dart';
 import '../../features/dcs_profile/presentation/providers/amcu_form_args.dart';
@@ -415,11 +416,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return DcsDemandFormScreen(args: args);
         },
       ),
+      /*
       GoRoute(
         path: RoutePaths.dcsApprovedDemand,
         name: RouteNames.dcsApprovedDemand,
         builder: (context, state) => const DcsApprovedDemandScreen(),
       ),
+      */
       GoRoute(
         path: RoutePaths.bmcTruckSheet,
         name: RouteNames.bmcTruckSheet,
@@ -485,6 +488,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.dcsSaleBillPrint,
         name: RouteNames.dcsSaleBillPrint,
         builder: (context, state) => const DcsSaleBillPrintScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.transporterBillPrint,
+        name: RouteNames.transporterBillPrint,
+        builder: (context, state) => const TransporterBillPrintScreen(),
       ),
       GoRoute(
         path: RoutePaths.tankerTesting,

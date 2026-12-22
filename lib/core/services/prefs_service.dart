@@ -43,6 +43,8 @@ class PrefsService {
       StorageKeys.prefMpCodeVlcUploader,
       StorageKeys.prefMpName,
       StorageKeys.prefResult,
+      StorageKeys.prefZoneCode,
+      StorageKeys.prefZoneName,
       StorageKeys.prefAppUserCode,
       StorageKeys.prefAppUserPassword,
     ];
@@ -60,6 +62,10 @@ class PrefsService {
   String get currentUserCode => getString(StorageKeys.prefCurrentUserCode);
 
   String get mccName => getString(StorageKeys.prefMccName);
+
+  String get zoneCode => getString(StorageKeys.prefZoneCode);
+
+  String get zoneName => getString(StorageKeys.prefZoneName);
 
   String get selectedLocationCode =>
       getString(StorageKeys.prefSelectedLocationCode);
@@ -80,6 +86,8 @@ class PrefsService {
       getString(StorageKeys.prefMccCodeVlcUploader);
 
   String get showFarmer => getString(StorageKeys.prefShowFarmer);
+
+  String get showImage => getString(StorageKeys.prefShowImage);
 
   String get viewDcsMilk => getString(StorageKeys.viewDcsMilk);
 

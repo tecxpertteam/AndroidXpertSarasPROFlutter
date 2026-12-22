@@ -26,12 +26,6 @@ final dcsDemandRepositoryProvider = Provider<DcsDemandRepository>((ref) {
   );
 });
 
-String _priceApiDate(String apiDate) {
-  final parsed = AppDateUtils.tryParseApi(apiDate);
-  if (parsed == null) return apiDate.replaceAll('-', '/');
-  return DateFormat('dd/MMM/yyyy', 'en').format(parsed);
-}
-
 class DcsDemandListState {
   const DcsDemandListState({
     this.isLoading = true,
@@ -317,19 +311,29 @@ class DcsDemandFormArgs {
       Object.hash(status, itemCode, rate, qty, amt, uom, priceCode, pkId);
 }
 
+class ProductDemandItem {
+  ProductDemandItem({
+    required this.itemData,
+    this.qty = '',
+    this.amount = 0.0,
+  });
+
+  final DcsAddDemandDataItem itemData;
+  String qty;
+  double amount;
+}
+
 class DcsDemandFormState {
   const DcsDemandFormState({
     this.isLoading = true,
     this.isBusy = false,
-    this.items = const [],
-    this.selectedItemCode = '',
-    this.uom = '',
-    this.priceCode = '',
-    this.date,
-    this.rate = '',
-    this.qty = '',
-    this.amount = '',
-    this.fieldsLocked = false,
+    this.date = '',
+    this.searchQuery = '',
+    this.fullList = const [],
+    this.displayList = const [],
+    this.totalItems = 0,
+    this.totalAmount = 0.0,
+    this.isReadOnly = false,
     this.message,
     this.isError = false,
     this.saved = false,
@@ -337,15 +341,13 @@ class DcsDemandFormState {
 
   final bool isLoading;
   final bool isBusy;
-  final List<DemandItemCode> items;
-  final String selectedItemCode;
-  final String uom;
-  final String priceCode;
-  final String? date;
-  final String rate;
-  final String qty;
-  final String amount;
-  final bool fieldsLocked;
+  final String date;
+  final String searchQuery;
+  final List<ProductDemandItem> fullList;
+  final List<ProductDemandItem> displayList;
+  final int totalItems;
+  final double totalAmount;
+  final bool isReadOnly;
   final String? message;
   final bool isError;
   final bool saved;
@@ -353,15 +355,13 @@ class DcsDemandFormState {
   DcsDemandFormState copyWith({
     bool? isLoading,
     bool? isBusy,
-    List<DemandItemCode>? items,
-    String? selectedItemCode,
-    String? uom,
-    String? priceCode,
     String? date,
-    String? rate,
-    String? qty,
-    String? amount,
-    bool? fieldsLocked,
+    String? searchQuery,
+    List<ProductDemandItem>? fullList,
+    List<ProductDemandItem>? displayList,
+    int? totalItems,
+    double? totalAmount,
+    bool? isReadOnly,
     String? message,
     bool? isError,
     bool? saved,
@@ -370,15 +370,13 @@ class DcsDemandFormState {
     return DcsDemandFormState(
       isLoading: isLoading ?? this.isLoading,
       isBusy: isBusy ?? this.isBusy,
-      items: items ?? this.items,
-      selectedItemCode: selectedItemCode ?? this.selectedItemCode,
-      uom: uom ?? this.uom,
-      priceCode: priceCode ?? this.priceCode,
       date: date ?? this.date,
-      rate: rate ?? this.rate,
-      qty: qty ?? this.qty,
-      amount: amount ?? this.amount,
-      fieldsLocked: fieldsLocked ?? this.fieldsLocked,
+      searchQuery: searchQuery ?? this.searchQuery,
+      fullList: fullList ?? this.fullList,
+      displayList: displayList ?? this.displayList,
+      totalItems: totalItems ?? this.totalItems,
+      totalAmount: totalAmount ?? this.totalAmount,
+      isReadOnly: isReadOnly ?? this.isReadOnly,
       message: clearMessage ? null : (message ?? this.message),
       isError: isError ?? this.isError,
       saved: saved ?? this.saved,
@@ -397,7 +395,7 @@ final dcsDemandFormControllerProvider = StateNotifierProvider.autoDispose
 class DcsDemandFormController extends StateNotifier<DcsDemandFormState> {
   DcsDemandFormController(this._ref, this.args)
     : super(const DcsDemandFormState()) {
-    load();
+    bootstrap();
   }
 
   final Ref _ref;
@@ -405,172 +403,229 @@ class DcsDemandFormController extends StateNotifier<DcsDemandFormState> {
 
   DcsDemandRepository get _repo => _ref.read(dcsDemandRepositoryProvider);
 
-  Future<void> load() async {
-    final today = AppDateUtils.toApiDate(DateTime.now());
-    state = state.copyWith(isLoading: true, date: today, clearMessage: true);
+  Future<void> bootstrap() async {
+    final now = DateTime.now();
+    final formattedDate = DateFormat('dd-MMM-yyyy', 'en').format(now);
+    final readOnly = args.status == '1';
+    state = state.copyWith(
+      isLoading: true,
+      date: formattedDate,
+      isReadOnly: readOnly,
+      clearMessage: true,
+    );
+    await loadAddDemandData(formattedDate);
+  }
+
+  Future<void> loadAddDemandData(String dateStr) async {
+    state = state.copyWith(isLoading: true, date: dateStr, clearMessage: true);
     try {
-      final items = await _repo.getItemCodes();
-      if (args.isEdit) {
-        state = state.copyWith(
-          isLoading: false,
-          items: items,
-          selectedItemCode: args.itemCode,
-          uom: args.uom,
-          priceCode: args.priceCode,
-          rate: args.rate,
-          qty: args.qty,
-          amount: args.amt,
-          fieldsLocked: args.isLocked,
+      final prefs = _ref.read(prefsServiceProvider);
+      final rawItems = await _repo.getDcsAddDemandData(
+        vendorCode: prefs.vendorCode,
+        date: dateStr,
+      );
+
+      final fullList = <ProductDemandItem>[];
+      for (final item in rawItems) {
+        final initialQty = double.tryParse('${item.qty}');
+        String qtyStr = '';
+        if (initialQty != null && initialQty > 0.0) {
+          if (initialQty % 1.0 == 0.0) {
+            qtyStr = initialQty.toInt().toString();
+          } else {
+            qtyStr = initialQty.toString();
+          }
+        }
+
+        final r = double.tryParse('${item.rate}') ?? 0.0;
+        final q = double.tryParse(qtyStr) ?? 0.0;
+        final calcAmount = (q > 0.0 && r > 0.0)
+            ? q * r
+            : (double.tryParse('${item.amount}') ?? 0.0);
+
+        fullList.add(
+          ProductDemandItem(
+            itemData: item,
+            qty: qtyStr,
+            amount: calcAmount,
+          ),
         );
-      } else {
-        state = state.copyWith(isLoading: false, items: items);
       }
+
+      final filtered = _filterItems(fullList, state.searchQuery);
+      final totals = _calculateSummary(fullList);
+
+      state = state.copyWith(
+        isLoading: false,
+        fullList: fullList,
+        displayList: filtered,
+        totalItems: totals.count,
+        totalAmount: totals.amount,
+      );
     } catch (e) {
       final failure = e is Failure ? e : ErrorHandler.mapExceptionToFailure(e);
       state = state.copyWith(
         isLoading: false,
+        fullList: const [],
+        displayList: const [],
+        totalItems: 0,
+        totalAmount: 0.0,
         message: failure.message,
         isError: true,
       );
     }
   }
 
-  Future<void> setDate(DateTime date) async {
-    if (state.fieldsLocked) return;
+  Future<void> setDate(DateTime selectedDate) async {
+    final formattedDate = DateFormat('dd-MMM-yyyy', 'en').format(selectedDate);
+    await loadAddDemandData(formattedDate);
+  }
+
+  void updateSearchQuery(String query) {
+    final filtered = _filterItems(state.fullList, query);
     state = state.copyWith(
-      date: AppDateUtils.toApiDate(date),
+      searchQuery: query,
+      displayList: filtered,
       clearMessage: true,
     );
-    if (state.selectedItemCode.isNotEmpty) {
-      await fetchPrice();
-    }
   }
 
-  Future<void> selectItem(String? code) async {
-    if (code == null || state.fieldsLocked) return;
-    final match = state.items.where((i) => i.item == code).firstOrNull;
-    state = state.copyWith(
-      selectedItemCode: code,
-      uom: match?.uomCode ?? '',
-      rate: '',
-      amount: '',
-      qty: '',
-      priceCode: '',
-      clearMessage: true,
-    );
-    await fetchPrice();
-  }
-
-  void setQty(String qty) {
-    if (state.fieldsLocked) return;
-    final rate = double.tryParse(state.rate);
-    final q = double.tryParse(qty);
-    final amount = (rate != null && q != null)
-        ? (q * rate).toStringAsFixed(2)
-        : state.amount;
-    state = state.copyWith(qty: qty, amount: amount, clearMessage: true);
-  }
-
-  Future<void> fetchPrice() async {
-    final date = state.date ?? '';
-    final item = state.selectedItemCode;
-    final uom = state.uom;
-    if (date.isEmpty || item.isEmpty || uom.isEmpty) return;
-
-    state = state.copyWith(isBusy: true, clearMessage: true);
-    try {
-      final price = await _repo.getItemPrice(
-        date: _priceApiDate(date),
-        itemCode: item,
-        itemUom: uom,
-      );
-      if (price == null) {
-        state = state.copyWith(
-          isBusy: false,
-          rate: '',
-          priceCode: '',
-          message: 'Price not found',
-          isError: true,
+  void updateQuantity(String itemCode, String newQty) {
+    final inputStr = newQty.trim();
+    final updatedFullList = state.fullList.map((item) {
+      if (item.itemData.itemCode == itemCode) {
+        final q = double.tryParse(inputStr) ?? 0.0;
+        final r = double.tryParse('${item.itemData.rate}') ?? 0.0;
+        final amt = (q > 0.0 && r > 0.0) ? q * r : 0.0;
+        return ProductDemandItem(
+          itemData: item.itemData,
+          qty: inputStr,
+          amount: amt,
         );
-        return;
       }
-      final rateVal = double.tryParse('${price.rate}') ?? 0;
-      final rate = rateVal.toStringAsFixed(2);
-      final q = double.tryParse(state.qty);
-      final amount = q != null
-          ? (q * rateVal).toStringAsFixed(2)
-          : state.amount;
-      state = state.copyWith(
-        isBusy: false,
-        rate: rate,
-        priceCode: '${price.pkId ?? ''}',
-        amount: amount,
-      );
-    } catch (e) {
-      final failure = e is Failure ? e : ErrorHandler.mapExceptionToFailure(e);
-      state = state.copyWith(
-        isBusy: false,
-        message: failure.message,
-        isError: true,
-      );
-    }
+      return item;
+    }).toList();
+
+    final filtered = _filterItems(updatedFullList, state.searchQuery);
+    final totals = _calculateSummary(updatedFullList);
+
+    state = state.copyWith(
+      fullList: updatedFullList,
+      displayList: filtered,
+      totalItems: totals.count,
+      totalAmount: totals.amount,
+      clearMessage: true,
+    );
   }
 
-  String? _validate() {
-    if (state.selectedItemCode.isEmpty) return 'Please select Item Code';
-    if (state.qty.trim().isEmpty) return 'Please enter quantity';
-    if (state.priceCode.isEmpty) return 'Price not loaded yet';
-    return null;
+  List<ProductDemandItem> _filterItems(
+    List<ProductDemandItem> items,
+    String query,
+  ) {
+    if (query.trim().isEmpty) return items;
+    final q = query.toLowerCase().trim();
+    return items.where((item) {
+      final name = (item.itemData.itemDesc ?? '').toLowerCase();
+      final code = (item.itemData.itemCode ?? '').toLowerCase();
+      return name.contains(q) || code.contains(q);
+    }).toList();
+  }
+
+  ({int count, double amount}) _calculateSummary(
+    List<ProductDemandItem> items,
+  ) {
+    var count = 0;
+    var totalAmount = 0.0;
+    for (final item in items) {
+      final q = double.tryParse(item.qty.trim()) ?? 0.0;
+      if (q > 0.0) {
+        count++;
+        totalAmount += item.amount;
+      }
+    }
+    return (count: count, amount: totalAmount);
   }
 
   Future<void> save() async {
-    if (state.fieldsLocked) return;
-    final error = _validate();
-    if (error != null) {
-      state = state.copyWith(message: error, isError: true);
+    if (state.isReadOnly) return;
+
+    final selectedDemands = state.fullList.where((item) {
+      final q = double.tryParse(item.qty.trim()) ?? 0.0;
+      final r = double.tryParse('${item.itemData.rate}') ?? 0.0;
+      final status = int.tryParse('${item.itemData.status}') ?? 0;
+      final amt = item.amount;
+      return q > 0.0 && r > 0.0 && amt > 0.0 && status == 0;
+    }).toList();
+
+    if (selectedDemands.isEmpty) {
+      state = state.copyWith(
+        message:
+            'Please enter quantity for at least one item with valid rate and amount',
+        isError: true,
+      );
       return;
     }
-    final qty = double.tryParse(state.qty);
-    final rate = double.tryParse(state.rate);
-    final amount = double.tryParse(state.amount);
-    final priceCode = int.tryParse(state.priceCode);
-    if (qty == null || rate == null || amount == null || priceCode == null) {
+
+    final invalidItem = selectedDemands.where((item) {
+      final r = double.tryParse('${item.itemData.rate}') ?? 0.0;
+      final q = double.tryParse(item.qty.trim()) ?? 0.0;
+      final amt = item.amount;
+      return r <= 0.0 || q <= 0.0 || amt <= 0.0;
+    }).firstOrNull;
+
+    if (invalidItem != null) {
+      final name =
+          invalidItem.itemData.itemDesc ??
+          invalidItem.itemData.itemCode ??
+          'selected item';
       state = state.copyWith(
-        message: 'Invalid quantity, rate or price',
+        message: 'Rate and amount for $name must be greater than zero',
         isError: true,
       );
       return;
     }
 
     state = state.copyWith(isBusy: true, clearMessage: true);
+
+    final jsonArray = <Map<String, dynamic>>[];
+    for (final item in selectedDemands) {
+      final itemCode = item.itemData.itemCode ?? '';
+      final uomCode = item.itemData.uom ?? '';
+      final q = double.tryParse(item.qty.trim()) ?? 0.0;
+      final r = double.tryParse('${item.itemData.rate}') ?? 0.0;
+      final priceCodeVal = int.tryParse('${item.itemData.priceCode}') ?? 0;
+      final demandPkIdVal = int.tryParse('${item.itemData.demandPKId}') ?? 0;
+
+      jsonArray.add({
+        'DemandPK_Id': demandPkIdVal > 0 ? demandPkIdVal : null,
+        'ItemCode': itemCode,
+        'Qty': q,
+        'UOM': uomCode,
+        'Rate': r,
+        'PriceCode': priceCodeVal,
+        'Amount': item.amount,
+      });
+    }
+
     final prefs = _ref.read(prefsServiceProvider);
-    final saveError = await _repo.saveDemand(
+    final errorMsg = await _repo.saveDcsAddDemandData(
       vendorCode: prefs.vendorCode,
-      pkId: args.isEdit ? args.pkId : '',
-      row: {
-        'ItemCode': state.selectedItemCode,
-        'UOM': state.uom,
-        'Qty': qty,
-        'Rate': rate,
-        'Amount': amount,
-        'PriceCode': priceCode,
-      },
+      date: state.date,
+      jsonData: jsonArray,
     );
-    if (saveError != null) {
-      state = state.copyWith(isBusy: false, message: saveError, isError: true);
+
+    if (errorMsg != null) {
+      state = state.copyWith(isBusy: false, message: errorMsg, isError: true);
       return;
     }
+
     state = state.copyWith(
       isBusy: false,
-      saved: true,
       message: 'Demand Saved Successfully',
       isError: false,
-      selectedItemCode: '',
-      uom: '',
-      priceCode: '',
-      rate: '',
-      qty: '',
-      amount: '',
     );
+
+    // Refresh GET API to update saved demand status and PK_Ids
+    await loadAddDemandData(state.date);
   }
 }

@@ -299,15 +299,23 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
     // Match EntityFragment.cardDCSDemand.
     if (item.id == DashboardModuleId.dcsDemand) {
+      context.pushNamed(RouteNames.dcsDemandForm);
+      return;
+    }
+
+    // Match ReportFragment.cardDCSDemandReport.
+    if (item.id == DashboardModuleId.dcsDemandReport) {
       context.pushNamed(RouteNames.dcsDemandList);
       return;
     }
 
+    /*
     // Match ReportFragment.cardDCSApprovedDemand.
     if (item.id == DashboardModuleId.dcsApprovedDemand) {
       context.pushNamed(RouteNames.dcsApprovedDemand);
       return;
     }
+    */
 
     // Match ReportFragment.cardbmc_collection (type M).
     if (item.id == DashboardModuleId.bmcTruckSheet) {
@@ -378,6 +386,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     // Match ReportFragment.cardDCSBillPrint.
     if (item.id == DashboardModuleId.dcsSaleBillPrint) {
       context.pushNamed(RouteNames.dcsSaleBillPrint);
+      return;
+    }
+
+    // Match ReportFragment.cardTransporterBill.
+    if (item.id == DashboardModuleId.transporterBillPrint) {
+      context.pushNamed(RouteNames.transporterBillPrint);
       return;
     }
 

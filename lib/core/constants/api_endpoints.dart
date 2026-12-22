@@ -190,10 +190,13 @@ class ApiEndpoints {
   static const String getDcsDemandReport = 'GetDCSDemandReport';
   static const String getDcsDemandApprovedReport =
       'GetDCSDemandApprovedQTYReport';
+  static const String getDcsAddDemandData = 'GetDCSAddDemandData';
+  static const String dcsAddDemandSaveData = 'DCSAddDemandSaveData';
 
   // Bill print
   static const String getMilkPurchaseBill = 'GetMilkPurchaseBill';
   static const String getDcsSaleBill = 'GetDCSSaleBill';
+  static const String getTransporterBill = 'GetTransporterBill';
 
   // Tanker testing report
   static const String getTankerDetail = 'GetTankerDetail';

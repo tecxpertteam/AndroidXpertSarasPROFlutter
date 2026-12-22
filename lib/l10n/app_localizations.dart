@@ -524,6 +524,12 @@ abstract class AppLocalizations {
   /// **'DCS Sale Bill Print'**
   String get menuDcsSaleBillPrint;
 
+  /// No description provided for @menuTransporterBillPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Transporter Bill Print'**
+  String get menuTransporterBillPrint;
+
   /// No description provided for @menuTankerTesting.
   ///
   /// In en, this message translates to:

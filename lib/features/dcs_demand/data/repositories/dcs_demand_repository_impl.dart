@@ -116,4 +116,46 @@ class DcsDemandRepositoryImpl
       return ErrorHandler.mapExceptionToFailure(e).message;
     }
   }
+
+  @override
+  Future<List<DcsAddDemandDataItem>> getDcsAddDemandData({
+    required String vendorCode,
+    required String date,
+  }) async {
+    return safeApiCall(() async {
+      final response = await _remote.getDcsAddDemandData(
+        vendorCode: vendorCode,
+        date: date,
+      );
+      if ((response.result ?? '').toLowerCase() == 'false') {
+        throw ServerException(
+          message: response.errorMsg?.isNotEmpty == true
+              ? response.errorMsg!
+              : 'No items available',
+        );
+      }
+      return response.demandDataList ?? const [];
+    });
+  }
+
+  @override
+  Future<String?> saveDcsAddDemandData({
+    required String vendorCode,
+    required String date,
+    required List<Map<String, dynamic>> jsonData,
+  }) async {
+    try {
+      final response = await safeApiCall(
+        () => _remote.saveDcsAddDemandData(
+          vendorCode: vendorCode,
+          date: date,
+          jsonData: jsonData,
+        ),
+      );
+      if ((response.result ?? '').toLowerCase() == 'true') return null;
+      return response.error ?? response.response ?? 'Failed to save demand';
+    } catch (e) {
+      return ErrorHandler.mapExceptionToFailure(e).message;
+    }
+  }
 }

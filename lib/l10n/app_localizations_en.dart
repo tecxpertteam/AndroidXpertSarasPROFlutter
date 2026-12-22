@@ -223,6 +223,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuDcsSaleBillPrint => 'DCS Sale Bill Print';
 
   @override
+  String get menuTransporterBillPrint => 'Transporter Bill Print';
+
+  @override
   String get menuTankerTesting => 'Tanker Testing';
 
   @override

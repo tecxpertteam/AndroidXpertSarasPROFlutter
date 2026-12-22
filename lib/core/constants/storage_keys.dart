@@ -19,9 +19,12 @@ class StorageKeys {
   static const String prefMpCodeVlcUploader = 'PREF_MP_CODE_VLC_UPLOADER';
   static const String prefMpName = 'PREF_MP_NAME';
   static const String prefResult = 'PREF_RESULT';
+  static const String prefZoneCode = 'PREF_ZONE_CODE';
+  static const String prefZoneName = 'PREF_ZONE_NAME';
   /// Native PrefConstants.PREF_DESCRIPTION also points at "PREF_RESULT".
   static const String prefDescription = 'PREF_RESULT';
   static const String prefShowFarmer = 'PREF_SHOW_FARMER';
+  static const String prefShowImage = 'PREF_SHOW_IMAGE';
   static const String viewDcsMilk = 'VIEW_DCS_MILK';
   static const String prefDbtDcsApprove = 'PREF_DBT_DCS_APPROVE';
   static const String prefDecimalSetting = 'PREF_DECIMAL_SETTING';

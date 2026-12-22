@@ -223,6 +223,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get menuDcsSaleBillPrint => 'डीसीएस सेल बिल प्रिंट';
 
   @override
+  String get menuTransporterBillPrint => 'ट्रांसपोर्टर बिल प्रिंट';
+
+  @override
   String get menuTankerTesting => 'टैंकर परीक्षण';
 
   @override

@@ -6,7 +6,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/dcs_demand_models.dart';
 
-/// Native `DCSDemadReportActivity` list PDF (columns aligned with Flutter CSV).
+/// Native `DCSDemadReportActivity` list PDF (columns aligned with Flutter CSV & Excel).
 class DcsDemandPdf {
   DcsDemandPdf._();
 
@@ -26,8 +26,7 @@ class DcsDemandPdf {
       l10n.itemDescription,
       l10n.uom,
       l10n.qty,
-      l10n.rate,
-      l10n.amount,
+      l10n.approveQty,
       l10n.status,
     ];
     final data = [
@@ -39,8 +38,7 @@ class DcsDemandPdf {
           rows[i].itemDescription ?? '',
           rows[i].uom ?? '',
           '${rows[i].qty ?? ''}',
-          '${rows[i].rate ?? ''}',
-          '${rows[i].amount ?? ''}',
+          '${rows[i].approveQty ?? ''}',
           '${rows[i].status ?? ''}',
         ],
     ];
@@ -53,7 +51,7 @@ class DcsDemandPdf {
           pw.Center(
             child: pw.Text(
               l10n.menuDcsDemand,
-              style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold),
+              style: const pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold),
             ),
           ),
           pw.SizedBox(height: 12),
@@ -63,7 +61,7 @@ class DcsDemandPdf {
           pw.TableHelper.fromTextArray(
             headers: headers,
             data: data,
-            headerStyle: pw.TextStyle(
+            headerStyle: const pw.TextStyle(
               fontWeight: pw.FontWeight.bold,
               fontSize: 8,
             ),

@@ -40,8 +40,11 @@ _FarmerListItem _$FarmerListItemFromJson(Map<String, dynamic> json) =>
       jaBankName: const AsmxStringConverter().fromJson(json['JA_bankName']),
       jaMobile: const AsmxStringConverter().fromJson(json['JA_mobile']),
       jaIfsc: const AsmxStringConverter().fromJson(json['JA_ifsc']),
-      janVerified: const AsmxStringConverter().fromJson(
+      janVerified1: const AsmxStringConverter().fromJson(
         json['Jan_Aadhar_No_Verified1'],
+      ),
+      janVerified: const AsmxStringConverter().fromJson(
+        json['Jan_Aadhar_No_Verified'],
       ),
       result: const AsmxStringConverter().fromJson(json['Result']),
     );
@@ -67,6 +70,9 @@ Map<String, dynamic> _$FarmerListItemToJson(_FarmerListItem instance) =>
       'JA_mobile': const AsmxStringConverter().toJson(instance.jaMobile),
       'JA_ifsc': const AsmxStringConverter().toJson(instance.jaIfsc),
       'Jan_Aadhar_No_Verified1': const AsmxStringConverter().toJson(
+        instance.janVerified1,
+      ),
+      'Jan_Aadhar_No_Verified': const AsmxStringConverter().toJson(
         instance.janVerified,
       ),
       'Result': const AsmxStringConverter().toJson(instance.result),
@@ -145,6 +151,15 @@ _FarmerDetailItem _$FarmerDetailItemFromJson(Map<String, dynamic> json) =>
         json['CAST_CATEGORY_NAME'],
       ),
       janAadharNo: const AsmxStringConverter().fromJson(json['Jan_Aadhar_No']),
+      janVerified1: const AsmxStringConverter().fromJson(
+        json['Jan_Aadhar_No_Verified1'],
+      ),
+      janVerified: const AsmxStringConverter().fromJson(
+        json['Jan_Aadhar_No_Verified'],
+      ),
+      jaAcc: const AsmxStringConverter().fromJson(json['JA_acc']),
+      jaIfsc: const AsmxStringConverter().fromJson(json['JA_ifsc']),
+      jaBankName: const AsmxStringConverter().fromJson(json['JA_bankName']),
     );
 
 Map<String, dynamic> _$FarmerDetailItemToJson(
@@ -205,6 +220,15 @@ Map<String, dynamic> _$FarmerDetailItemToJson(
     instance.castCategoryName,
   ),
   'Jan_Aadhar_No': const AsmxStringConverter().toJson(instance.janAadharNo),
+  'Jan_Aadhar_No_Verified1': const AsmxStringConverter().toJson(
+    instance.janVerified1,
+  ),
+  'Jan_Aadhar_No_Verified': const AsmxStringConverter().toJson(
+    instance.janVerified,
+  ),
+  'JA_acc': const AsmxStringConverter().toJson(instance.jaAcc),
+  'JA_ifsc': const AsmxStringConverter().toJson(instance.jaIfsc),
+  'JA_bankName': const AsmxStringConverter().toJson(instance.jaBankName),
 };
 
 _MasterOption _$MasterOptionFromJson(Map<String, dynamic> json) =>

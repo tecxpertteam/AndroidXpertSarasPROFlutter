@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../../../core/config/env_config.dart';
+import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/di/core_providers.dart';
-import '../../../../core/utils/date_utils.dart';
+import '../../../../core/services/prefs_service.dart';
 import '../../../../core/utils/extensions.dart';
 import '../../../../core/widgets/loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../dbt_entry/presentation/widgets/dbt_entry_chrome.dart';
 import '../../../dbt_entry/presentation/widgets/dbt_entry_form_widgets.dart';
-import '../../../dbt_entry/presentation/widgets/dbt_farmer_picker_sheet.dart';
 import '../providers/dcs_demand_providers.dart';
 
 class DcsDemandFormScreen extends ConsumerStatefulWidget {
@@ -24,62 +24,59 @@ class DcsDemandFormScreen extends ConsumerStatefulWidget {
 }
 
 class _DcsDemandFormScreenState extends ConsumerState<DcsDemandFormScreen> {
-  final _qty = TextEditingController();
+  final _searchController = TextEditingController();
+  bool _isSearchOpen = false;
 
   @override
   void dispose() {
-    _qty.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
   Future<void> _pickDate(
     DcsDemandFormController controller,
-    String? current,
+    String dateStr,
   ) async {
     FocusScope.of(context).unfocus();
-    final initial = AppDateUtils.tryParseApi(current) ?? DateTime.now();
+    DateTime initialDate = DateTime.now();
+    try {
+      final parts = dateStr.split('-');
+      if (parts.length == 3) {
+        final day = int.tryParse(parts[0]) ?? initialDate.day;
+        final monthStr = parts[1];
+        final year = int.tryParse(parts[2]) ?? initialDate.year;
+
+        const months = [
+          'Jan',
+          'Feb',
+          'Mar',
+          'Apr',
+          'May',
+          'Jun',
+          'Jul',
+          'Aug',
+          'Sep',
+          'Oct',
+          'Nov',
+          'Dec',
+        ];
+        final monthIndex = months.indexWhere(
+          (m) => m.toLowerCase() == monthStr.toLowerCase(),
+        );
+        final month = monthIndex >= 0 ? monthIndex + 1 : initialDate.month;
+        initialDate = DateTime(year, month, day);
+      }
+    } catch (_) {}
+
     final picked = await showDatePicker(
       context: context,
-      initialDate: initial,
-      firstDate: DateTime(initial.year - 5),
-      lastDate: DateTime(initial.year + 1),
+      initialDate: initialDate,
+      firstDate: DateTime(initialDate.year - 5),
+      lastDate: DateTime(initialDate.year + 1),
     );
-    if (picked != null) await controller.setDate(picked);
-  }
-
-  Future<void> _pickItem(
-    DcsDemandFormState state,
-    DcsDemandFormController controller,
-  ) async {
-    FocusScope.of(context).unfocus();
-    final l10n = AppLocalizations.of(context);
-    final picked = await showDbtOptionPicker<String>(
-      context: context,
-      title: l10n.selectItem,
-      searchHint: l10n.searchItem,
-      emptyText: l10n.noItemsFound,
-      selected: state.selectedItemCode,
-      icon: Icons.inventory_2_outlined,
-      options: [
-        for (final item in state.items)
-          DbtPickerOption(
-            value: item.item ?? '',
-            title: _itemName(item.itemDesc, item.item),
-            // The code is only worth a second line when a name is shown.
-            subtitle: (item.itemDesc ?? '').trim().isEmpty
-                ? ''
-                : (item.item ?? ''),
-            searchTerms: [item.item ?? '', item.shortDescription ?? ''],
-          ),
-      ],
-    );
-    if (picked != null) await controller.selectItem(picked);
-  }
-
-  /// Description when there is one, otherwise the code.
-  static String _itemName(String? description, String? code) {
-    final name = (description ?? '').trim();
-    return name.isEmpty ? (code ?? '') : name;
+    if (picked != null) {
+      await controller.setDate(picked);
+    }
   }
 
   @override
@@ -87,10 +84,10 @@ class _DcsDemandFormScreenState extends ConsumerState<DcsDemandFormScreen> {
     final l10n = AppLocalizations.of(context);
     final args = widget.args;
     final state = ref.watch(dcsDemandFormControllerProvider(args));
-    final controller = ref.read(dcsDemandFormControllerProvider(args).notifier);
+    final controller = ref.read(
+      dcsDemandFormControllerProvider(args).notifier,
+    );
     final prefs = ref.watch(prefsServiceProvider);
-
-    if (_qty.text != state.qty) _qty.text = state.qty;
 
     ref.listen<DcsDemandFormState>(dcsDemandFormControllerProvider(args), (
       prev,
@@ -99,14 +96,8 @@ class _DcsDemandFormScreenState extends ConsumerState<DcsDemandFormScreen> {
       if (next.message != null && next.message != prev?.message) {
         context.showSnackBar(next.message!, isError: next.isError);
       }
-      if (next.saved && next.saved != prev?.saved) {
-        context.pop();
-      }
     });
 
-    final locked = state.fieldsLocked;
-
-    // White status-bar icons over the blue header, as on the dashboard.
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -117,11 +108,58 @@ class _DcsDemandFormScreenState extends ConsumerState<DcsDemandFormScreen> {
         body: Column(
           children: [
             DbtScreenHeader(
-              title: args.isEdit ? l10n.editDcsDemand : l10n.addDcsDemand,
-              subtitle: '${prefs.vendorName} [${prefs.vlcCodeUploader}]',
+              title: _isSearchOpen
+                  ? ''
+                  : (args.isEdit ? l10n.editDcsDemand : l10n.addDcsDemand),
+              subtitle: _isSearchOpen
+                  ? null
+                  : '${prefs.vendorName} [${prefs.vlcCodeUploader}]',
+              actions: [
+                if (!_isSearchOpen)
+                  DbtHeaderAction(
+                    icon: Icons.search_rounded,
+                    tooltip: l10n.searchItem,
+                    onPressed: () {
+                      setState(() {
+                        _isSearchOpen = true;
+                      });
+                    },
+                  )
+                else ...[
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: TextField(
+                        controller: _searchController,
+                        autofocus: true,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: '${l10n.searchItem}...',
+                          hintStyle: const TextStyle(color: Colors.white70),
+                          border: InputBorder.none,
+                        ),
+                        onChanged: controller.updateSearchQuery,
+                      ),
+                    ),
+                  ),
+                  DbtHeaderAction(
+                    icon: Icons.close_rounded,
+                    tooltip: l10n.cancel,
+                    onPressed: () {
+                      _searchController.clear();
+                      controller.updateSearchQuery('');
+                      setState(() {
+                        _isSearchOpen = false;
+                      });
+                    },
+                  ),
+                ],
+              ],
             ),
             Expanded(
-              // Status-bar inset is already applied by the header.
               child: MediaQuery.removePadding(
                 context: context,
                 removeTop: true,
@@ -129,7 +167,61 @@ class _DcsDemandFormScreenState extends ConsumerState<DcsDemandFormScreen> {
                     ? const DbtLoadingBody()
                     : LoadingOverlay(
                         isLoading: state.isBusy,
-                        child: _buildForm(l10n, state, controller),
+                        child: Column(
+                          children: [
+                            _buildDateSection(l10n, state, controller),
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(
+                                16,
+                                12,
+                                16,
+                                6,
+                              ),
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  l10n.selectItem,
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF1E293B),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: state.displayList.isEmpty
+                                  ? Center(
+                                      child: Text(
+                                        l10n.noItemsFound,
+                                        style: TextStyle(
+                                          color: Colors.grey.shade600,
+                                        ),
+                                      ),
+                                    )
+                                  : ListView.builder(
+                                      padding: const EdgeInsets.only(
+                                        bottom: 12,
+                                      ),
+                                      itemCount: state.displayList.length,
+                                      itemBuilder: (context, index) {
+                                        final item = state.displayList[index];
+                                        return _ProductDemandCard(
+                                          item: item,
+                                          prefs: prefs,
+                                          isReadOnly: state.isReadOnly,
+                                          onQtyChanged: (newQty) {
+                                            controller.updateQuantity(
+                                              item.itemData.itemCode ?? '',
+                                              newQty,
+                                            );
+                                          },
+                                        );
+                                      },
+                                    ),
+                            ),
+                          ],
+                        ),
                       ),
               ),
             ),
@@ -137,107 +229,425 @@ class _DcsDemandFormScreenState extends ConsumerState<DcsDemandFormScreen> {
         ),
         bottomNavigationBar: state.isLoading
             ? null
-            : DbtActionBar(
-                child: DbtPrimaryButton(
-                  label: l10n.submit,
-                  icon: Icons.check_rounded,
-                  onPressed: (state.isBusy || locked) ? null : controller.save,
-                ),
-              ),
+            : _buildBottomSummaryBar(l10n, state, controller),
       ),
     );
   }
 
-  Widget _buildForm(
+  Widget _buildDateSection(
     AppLocalizations l10n,
     DcsDemandFormState state,
     DcsDemandFormController controller,
   ) {
-    final locked = state.fieldsLocked;
-    final item = state.items
-        .where((i) => i.item == state.selectedItemCode)
-        .firstOrNull;
-    final itemTitle = _itemName(item?.itemDesc, state.selectedItemCode);
-
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 20),
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+    return Stack(
       children: [
-        Stack(
-          children: [
-            const Positioned(top: 0, left: 0, right: 0, child: DbtHeaderWave()),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-              child: DbtCentered(
-                child: DbtSectionCard(
-                  icon: Icons.inventory_2_outlined,
-                  color: const Color(0xFFF57C00),
-                  title: l10n.item,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+        const Positioned(top: 0, left: 0, right: 0, child: DbtHeaderWave()),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+          child: DbtCentered(
+            child: DbtCard(
+              child: InkWell(
+                onTap: state.isReadOnly
+                    ? null
+                    : () => _pickDate(controller, state.date),
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  child: Row(
                     children: [
-                      DbtFieldTile(
-                        icon: Icons.calendar_month_outlined,
-                        label: l10n.date,
-                        value: state.date,
-                        placeholder: l10n.select,
-                        onTap: locked
-                            ? null
-                            : () => _pickDate(controller, state.date),
+                      const Icon(
+                        Icons.calendar_month_outlined,
+                        color: Color(0xFF1976D2),
                       ),
-                      const SizedBox(height: 12),
-                      DbtSelectorTile(
-                        selected: state.selectedItemCode.isNotEmpty,
-                        title: itemTitle,
-                        // No second line when only the code is known.
-                        subtitle: itemTitle == state.selectedItemCode
-                            ? ''
-                            : state.selectedItemCode,
-                        icon: Icons.inventory_2_outlined,
-                        placeholderIcon: Icons.search_rounded,
-                        placeholder: l10n.selectItem,
-                        onTap: locked
-                            ? null
-                            : () => _pickItem(state, controller),
+                      const SizedBox(width: 12),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.date,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey.shade600,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            state.date.isEmpty ? '-' : state.date,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF1E293B),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
               ),
             ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBottomSummaryBar(
+    AppLocalizations l10n,
+    DcsDemandFormState state,
+    DcsDemandFormController controller,
+  ) {
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 8,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+      ),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          16,
+          12,
+          16,
+          12 + MediaQuery.paddingOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Total Items: ${state.totalItems}',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1E293B),
+                  ),
+                ),
+                Text(
+                  'Total Amount: ₹ ${state.totalAmount.toStringAsFixed(2)}',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1565C0),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: DbtPrimaryButton(
+                label: l10n.submit,
+                icon: Icons.check_rounded,
+                onPressed: (state.isBusy || state.isReadOnly)
+                    ? null
+                    : controller.save,
+              ),
+            ),
           ],
         ),
-        if (locked)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-            child: DbtCentered(child: DbtLockedBanner(message: l10n.locked)),
+      ),
+    );
+  }
+}
+
+class _ProductDemandCard extends StatefulWidget {
+  const _ProductDemandCard({
+    required this.item,
+    required this.prefs,
+    required this.isReadOnly,
+    required this.onQtyChanged,
+  });
+
+  final ProductDemandItem item;
+  final PrefsService prefs;
+  final bool isReadOnly;
+  final ValueChanged<String> onQtyChanged;
+
+  @override
+  State<_ProductDemandCard> createState() => _ProductDemandCardState();
+}
+
+class _ProductDemandCardState extends State<_ProductDemandCard> {
+  late TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.item.qty);
+  }
+
+  @override
+  void didUpdateWidget(covariant _ProductDemandCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.item.qty != _controller.text) {
+      _controller.text = widget.item.qty;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  String? _buildFullImageUrl(PrefsService prefs, String? rawUrl) {
+    if (rawUrl == null || rawUrl.trim().isEmpty) return null;
+    final trimmed = rawUrl.trim();
+    if (trimmed.toLowerCase().startsWith('http://') ||
+        trimmed.toLowerCase().startsWith('https://')) {
+      return trimmed;
+    }
+
+    var activeUrl = prefs.sessionBaseUrl;
+    if (activeUrl.isEmpty) {
+      activeUrl = EnvConfig.apiBaseUrl;
+    }
+
+    var baseHost = activeUrl
+        .replaceAll(RegExp(r'/MilkProcurement\.asmx/?'), '/')
+        .replaceAll(RegExp(r'MilkProcurement\.asmx/?'), '/');
+
+    if (baseHost.endsWith(':')) {
+      final locationCode = prefs.selectedLocationCode;
+      if (locationCode.isNotEmpty) {
+        baseHost = '$baseHost$locationCode';
+      }
+    }
+
+    final cleanBase = baseHost.endsWith('/')
+        ? baseHost.substring(0, baseHost.length - 1)
+        : baseHost;
+    final cleanPath = trimmed.startsWith('/') ? trimmed : '/$trimmed';
+    return '$cleanBase$cleanPath';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final data = widget.item.itemData;
+    final name = data.itemDesc ?? data.itemCode ?? '';
+    final code = 'Code: ${data.itemCode ?? ''}';
+    final uomBase = data.uom ?? '';
+    final rateVal = double.tryParse('${data.rate}') ?? 0.0;
+    final status = int.tryParse('${data.status}') ?? 0;
+
+    final canEdit = !widget.isReadOnly && status == 0 && rateVal > 0.0;
+
+    String badgeText = uomBase;
+    if (status == 1) {
+      badgeText = '$uomBase (Approved)';
+    } else if (status == 2) {
+      badgeText = '$uomBase (Rejected)';
+    }
+
+    final showImagePref = widget.prefs.getString(
+      StorageKeys.prefShowImage,
+      '1',
+    );
+    final isImageVisible = showImagePref != '0';
+
+    final fullImageUrl = _buildFullImageUrl(widget.prefs, data.imageUrl);
+
+    final shortDesc = (data.shortDescription ?? '').trim();
+
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
           ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-          child: DbtCentered(
-            child: DbtSectionCard(
-              icon: Icons.calculate_outlined,
-              color: const Color(0xFF43A047),
-              title: l10n.details,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (isImageVisible) ...[
+                  Container(
+                    width: 52,
+                    height: 52,
+                    margin: const EdgeInsets.only(right: 12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF8FAFC),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: fullImageUrl != null
+                        ? Image.network(
+                            fullImageUrl,
+                            width: 52,
+                            height: 52,
+                            fit: BoxFit.contain,
+                            loadingBuilder: (context, child, progress) {
+                              if (progress == null) return child;
+                              return const Center(
+                                child: SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                              );
+                            },
+                            errorBuilder: (context, error, stackTrace) {
+                              return Icon(
+                                Icons.inventory_2_outlined,
+                                size: 28,
+                                color: Colors.indigo.shade300,
+                              );
+                            },
+                          )
+                        : Icon(
+                            Icons.inventory_2_outlined,
+                            size: 28,
+                            color: Colors.indigo.shade300,
+                          ),
+                  ),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: DbtFieldTile(
-                          icon: Icons.straighten_outlined,
-                          label: l10n.uom,
-                          value: state.uom,
-                          placeholder: '-',
+                      Text(
+                        name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0F172A),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: DbtTextInput(
-                          controller: _qty,
-                          label: l10n.qty,
-                          enabled: !locked,
+                      if (shortDesc.isNotEmpty && shortDesc != name) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          shortDesc,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF475569),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 3),
+                      Text(
+                        code,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF64748B),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: status == 1
+                        ? const Color(0xFFECFDF5)
+                        : (status == 2
+                            ? const Color(0xFFFFF1F2)
+                            : const Color(0xFFEFF6FF)),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: status == 1
+                          ? const Color(0xFFA7F3D0)
+                          : (status == 2
+                              ? const Color(0xFFFECDD3)
+                              : const Color(0xFFBFDBFE)),
+                    ),
+                  ),
+                  child: Text(
+                    badgeText,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: status == 1
+                          ? const Color(0xFF047857)
+                          : (status == 2
+                              ? const Color(0xFFBE123C)
+                              : const Color(0xFF1D4ED8)),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 10),
+              child: Divider(height: 1, color: Color(0xFFF1F5F9)),
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'RATE',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.5,
+                          color: Color(0xFF64748B),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        rateVal > 0.0
+                            ? '₹ ${rateVal.toStringAsFixed(2)}'
+                            : 'Rate N/A',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: rateVal > 0.0
+                              ? const Color(0xFF1E293B)
+                              : Colors.red.shade700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  flex: 1,
+                  child: Column(
+                    children: [
+                      const Text(
+                        'QTY',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.5,
+                          color: Color(0xFF64748B),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      SizedBox(
+                        height: 36,
+                        child: TextField(
+                          controller: _controller,
+                          enabled: canEdit,
                           keyboardType: const TextInputType.numberWithOptions(
                             decimal: true,
                           ),
@@ -246,39 +656,88 @@ class _DcsDemandFormScreenState extends ConsumerState<DcsDemandFormScreen> {
                               RegExp(r'[0-9.]'),
                             ),
                           ],
-                          onChanged: controller.setQty,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: canEdit
+                                ? const Color(0xFF0F172A)
+                                : const Color(0xFF64748B),
+                          ),
+                          decoration: InputDecoration(
+                            hintText: '0',
+                            hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
+                            contentPadding: const EdgeInsets.symmetric(
+                              vertical: 6,
+                            ),
+                            filled: true,
+                            fillColor: canEdit
+                                ? const Color(0xFFF0F9FF)
+                                : const Color(0xFFF1F5F9),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: BorderSide(
+                                color: canEdit
+                                    ? const Color(0xFF38BDF8)
+                                    : const Color(0xFFE2E8F0),
+                              ),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: BorderSide(
+                                color: canEdit
+                                    ? const Color(0xFF38BDF8)
+                                    : const Color(0xFFE2E8F0),
+                              ),
+                            ),
+                            disabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: const BorderSide(
+                                color: Color(0xFFE2E8F0),
+                              ),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: const BorderSide(
+                                color: Color(0xFF0284C7),
+                                width: 1.5,
+                              ),
+                            ),
+                          ),
+                          onChanged: widget.onQtyChanged,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  Row(
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Expanded(
-                        child: DbtFieldTile(
-                          icon: Icons.sell_outlined,
-                          label: l10n.rate,
-                          value: state.rate,
-                          placeholder: '-',
+                      Text(
+                        'Amount',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.grey.shade600,
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: DbtFieldTile(
-                          icon: Icons.payments_outlined,
-                          label: l10n.amount,
-                          value: state.amount,
-                          placeholder: '-',
+                      const SizedBox(height: 2),
+                      Text(
+                        '₹ ${widget.item.amount.toStringAsFixed(2)}',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF1565C0),
                         ),
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

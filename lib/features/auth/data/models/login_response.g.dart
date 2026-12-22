@@ -48,6 +48,8 @@ _LoginDataItem _$LoginDataItemFromJson(Map<String, dynamic> json) =>
       mccCodeVlcUploader: const AsmxStringConverter().fromJson(
         json['Mcc_Code_VLC_Uploader'],
       ),
+      zoneCode: const AsmxStringConverter().fromJson(json['Zone_Code']),
+      zoneName: const AsmxStringConverter().fromJson(json['Zone_Name']),
     );
 
 Map<String, dynamic> _$LoginDataItemToJson(_LoginDataItem instance) =>
@@ -78,4 +80,6 @@ Map<String, dynamic> _$LoginDataItemToJson(_LoginDataItem instance) =>
       'Mcc_Code_VLC_Uploader': const AsmxStringConverter().toJson(
         instance.mccCodeVlcUploader,
       ),
+      'Zone_Code': const AsmxStringConverter().toJson(instance.zoneCode),
+      'Zone_Name': const AsmxStringConverter().toJson(instance.zoneName),
     };

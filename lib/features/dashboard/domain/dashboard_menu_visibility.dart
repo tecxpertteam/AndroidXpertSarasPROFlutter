@@ -125,7 +125,9 @@ class DashboardMenuVisibility {
         DashboardModuleId.transportReport => false,
         DashboardModuleId.milkBillPrint => true,
         DashboardModuleId.dcsSaleBillPrint => true,
-        DashboardModuleId.dcsApprovedDemand => true,
+        DashboardModuleId.transporterBillPrint => true,
+        // DashboardModuleId.dcsApprovedDemand => true,
+        DashboardModuleId.dcsDemandReport => true,
         DashboardModuleId.tankerTesting => false,
         DashboardModuleId.ledgerReport => true,
         DashboardModuleId.farmerSaleRegister => true,
@@ -144,6 +146,7 @@ class DashboardMenuVisibility {
       DashboardModuleId.dbtApproveReport => _dbtApproveMode,
       DashboardModuleId.milkBillPrint => true,
       DashboardModuleId.dcsSaleBillPrint => true,
+      DashboardModuleId.transporterBillPrint => true,
       _ => false,
     };
   }

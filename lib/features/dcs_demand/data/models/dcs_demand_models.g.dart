@@ -101,6 +101,7 @@ _DcsDemandRow _$DcsDemandRowFromJson(Map<String, dynamic> json) =>
         json['Item_Description'],
       ),
       qty: json['Qty'],
+      approveQty: json['Approve_Qty'],
       uom: const AsmxStringConverter().fromJson(json['UOM']),
       rate: json['Rate'],
       amount: json['Amount'],
@@ -118,6 +119,7 @@ Map<String, dynamic> _$DcsDemandRowToJson(_DcsDemandRow instance) =>
         instance.itemDescription,
       ),
       'Qty': instance.qty,
+      'Approve_Qty': instance.approveQty,
       'UOM': const AsmxStringConverter().toJson(instance.uom),
       'Rate': instance.rate,
       'Amount': instance.amount,
@@ -192,4 +194,78 @@ Map<String, dynamic> _$DcsApprovedDemandRowToJson(
   'Rate': instance.rate,
   'Amount': instance.amount,
   'Result': const AsmxStringConverter().toJson(instance.result),
+};
+
+_GetDcsAddDemandDataResponse _$GetDcsAddDemandDataResponseFromJson(
+  Map<String, dynamic> json,
+) => _GetDcsAddDemandDataResponse(
+  result: const AsmxStringConverter().fromJson(json['Result']),
+  demandDataList: (json['GetDCSAddDemandData'] as List<dynamic>?)
+      ?.map((e) => DcsAddDemandDataItem.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  errorMsg: const AsmxStringConverter().fromJson(json['Error_Msg']),
+);
+
+Map<String, dynamic> _$GetDcsAddDemandDataResponseToJson(
+  _GetDcsAddDemandDataResponse instance,
+) => <String, dynamic>{
+  'Result': const AsmxStringConverter().toJson(instance.result),
+  'GetDCSAddDemandData': instance.demandDataList,
+  'Error_Msg': const AsmxStringConverter().toJson(instance.errorMsg),
+};
+
+_DcsAddDemandDataItem _$DcsAddDemandDataItemFromJson(
+  Map<String, dynamic> json,
+) => _DcsAddDemandDataItem(
+  itemCode: const AsmxStringConverter().fromJson(json['ItemCode']),
+  itemDesc: const AsmxStringConverter().fromJson(json['ItemDesc']),
+  shortDescription: const AsmxStringConverter().fromJson(
+    json['Short_Description'],
+  ),
+  uom: const AsmxStringConverter().fromJson(json['UOM']),
+  rate: json['Rate'],
+  priceCode: json['PriceCode'],
+  qty: json['Qty'],
+  amount: json['Amount'],
+  demandPKId: json['DemandPK_Id'],
+  status: json['Status'],
+  approveQty: json['Approve_Qty'],
+  imageUrl: const AsmxStringConverter().fromJson(json['ImageUrl']),
+  result: const AsmxStringConverter().fromJson(json['Result']),
+);
+
+Map<String, dynamic> _$DcsAddDemandDataItemToJson(
+  _DcsAddDemandDataItem instance,
+) => <String, dynamic>{
+  'ItemCode': const AsmxStringConverter().toJson(instance.itemCode),
+  'ItemDesc': const AsmxStringConverter().toJson(instance.itemDesc),
+  'Short_Description': const AsmxStringConverter().toJson(
+    instance.shortDescription,
+  ),
+  'UOM': const AsmxStringConverter().toJson(instance.uom),
+  'Rate': instance.rate,
+  'PriceCode': instance.priceCode,
+  'Qty': instance.qty,
+  'Amount': instance.amount,
+  'DemandPK_Id': instance.demandPKId,
+  'Status': instance.status,
+  'Approve_Qty': instance.approveQty,
+  'ImageUrl': const AsmxStringConverter().toJson(instance.imageUrl),
+  'Result': const AsmxStringConverter().toJson(instance.result),
+};
+
+_SaveDcsAddDemandResponse _$SaveDcsAddDemandResponseFromJson(
+  Map<String, dynamic> json,
+) => _SaveDcsAddDemandResponse(
+  result: const AsmxStringConverter().fromJson(json['Result']),
+  response: const AsmxStringConverter().fromJson(json['Response']),
+  error: const AsmxStringConverter().fromJson(json['Error']),
+);
+
+Map<String, dynamic> _$SaveDcsAddDemandResponseToJson(
+  _SaveDcsAddDemandResponse instance,
+) => <String, dynamic>{
+  'Result': const AsmxStringConverter().toJson(instance.result),
+  'Response': const AsmxStringConverter().toJson(instance.response),
+  'Error': const AsmxStringConverter().toJson(instance.error),
 };

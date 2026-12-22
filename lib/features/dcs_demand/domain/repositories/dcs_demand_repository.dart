@@ -26,4 +26,15 @@ abstract class DcsDemandRepository {
     required String pkId,
     required Map<String, dynamic> row,
   });
+
+  Future<List<DcsAddDemandDataItem>> getDcsAddDemandData({
+    required String vendorCode,
+    required String date,
+  });
+
+  Future<String?> saveDcsAddDemandData({
+    required String vendorCode,
+    required String date,
+    required List<Map<String, dynamic>> jsonData,
+  });
 }

@@ -221,11 +221,14 @@ class FarmerShiftRemoteDataSourceImpl implements FarmerShiftRemoteDataSource {
     required String currentUserCode,
     required List<Map<String, dynamic>> jsonData,
   }) async {
+    final recordsWithSource = jsonData
+        .map((record) => {...record, 'Source': 'M'})
+        .toList();
     final data = await _post(ApiEndpoints.vlcDataUploader, {
       'CurrentUserCode': currentUserCode,
       'MCCCode': mccCode,
       'VLCUploaderCode': vlcCode,
-      'JSonData': jsonEncode(jsonData),
+      'JSonData': jsonEncode(recordsWithSource),
       'isBulkEntry': false,
     });
     return ShiftBulkSaveResponse.fromJson(data);
@@ -266,6 +269,7 @@ class FarmerShiftRemoteDataSourceImpl implements FarmerShiftRemoteDataSource {
       'CurrentLat': currentLat,
       'CurrentLong': currentLong,
       'UOM': uom,
+      'Source': 'M',
     });
   }
 }

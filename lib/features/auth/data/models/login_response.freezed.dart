@@ -289,7 +289,7 @@ as String?,
 /// @nodoc
 mixin _$LoginDataItem {
 
-@JsonKey(name: 'MCC_NAME') String? get mccName;@JsonKey(name: 'Current_UserName') String? get currentUserName;@JsonKey(name: 'MCC_Code') String? get mccCode;@JsonKey(name: 'Vendor_Name') String? get vendorName;@JsonKey(name: 'MP_Name') String? get mpName;@JsonKey(name: 'Vendor_Code') String? get vendorCode;@JsonKey(name: 'VLC_Code_VLC_Uploader') String? get vlcCodeVlcUploader;@JsonKey(name: 'Current_UserCode') String? get currentUserCode;@JsonKey(name: 'Manual_Farmer_Collection') String? get manualFarmerCollection;@JsonKey(name: 'MP_Code') String? get mpCode;@JsonKey(name: 'MP_Code_VLC_Uploader') String? get mpCodeVlcUploader;@JsonKey(name: 'User_APP_Type') String? get userAppType;@JsonKey(name: 'Result') String? get result;@JsonKey(name: 'Mcc_Code_VLC_Uploader') String? get mccCodeVlcUploader;
+@JsonKey(name: 'MCC_NAME') String? get mccName;@JsonKey(name: 'Current_UserName') String? get currentUserName;@JsonKey(name: 'MCC_Code') String? get mccCode;@JsonKey(name: 'Vendor_Name') String? get vendorName;@JsonKey(name: 'MP_Name') String? get mpName;@JsonKey(name: 'Vendor_Code') String? get vendorCode;@JsonKey(name: 'VLC_Code_VLC_Uploader') String? get vlcCodeVlcUploader;@JsonKey(name: 'Current_UserCode') String? get currentUserCode;@JsonKey(name: 'Manual_Farmer_Collection') String? get manualFarmerCollection;@JsonKey(name: 'MP_Code') String? get mpCode;@JsonKey(name: 'MP_Code_VLC_Uploader') String? get mpCodeVlcUploader;@JsonKey(name: 'User_APP_Type') String? get userAppType;@JsonKey(name: 'Result') String? get result;@JsonKey(name: 'Mcc_Code_VLC_Uploader') String? get mccCodeVlcUploader;@JsonKey(name: 'Zone_Code') String? get zoneCode;@JsonKey(name: 'Zone_Name') String? get zoneName;
 /// Create a copy of LoginDataItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -496,7 +496,7 @@ return $default(_that.mccName,_that.currentUserName,_that.mccCode,_that.vendorNa
 
 @JsonSerializable(converters: asmxJsonConverters)
 class _LoginDataItem implements LoginDataItem {
-  const _LoginDataItem({@JsonKey(name: 'MCC_NAME') this.mccName, @JsonKey(name: 'Current_UserName') this.currentUserName, @JsonKey(name: 'MCC_Code') this.mccCode, @JsonKey(name: 'Vendor_Name') this.vendorName, @JsonKey(name: 'MP_Name') this.mpName, @JsonKey(name: 'Vendor_Code') this.vendorCode, @JsonKey(name: 'VLC_Code_VLC_Uploader') this.vlcCodeVlcUploader, @JsonKey(name: 'Current_UserCode') this.currentUserCode, @JsonKey(name: 'Manual_Farmer_Collection') this.manualFarmerCollection, @JsonKey(name: 'MP_Code') this.mpCode, @JsonKey(name: 'MP_Code_VLC_Uploader') this.mpCodeVlcUploader, @JsonKey(name: 'User_APP_Type') this.userAppType, @JsonKey(name: 'Result') this.result, @JsonKey(name: 'Mcc_Code_VLC_Uploader') this.mccCodeVlcUploader});
+  const _LoginDataItem({@JsonKey(name: 'MCC_NAME') this.mccName, @JsonKey(name: 'Current_UserName') this.currentUserName, @JsonKey(name: 'MCC_Code') this.mccCode, @JsonKey(name: 'Vendor_Name') this.vendorName, @JsonKey(name: 'MP_Name') this.mpName, @JsonKey(name: 'Vendor_Code') this.vendorCode, @JsonKey(name: 'VLC_Code_VLC_Uploader') this.vlcCodeVlcUploader, @JsonKey(name: 'Current_UserCode') this.currentUserCode, @JsonKey(name: 'Manual_Farmer_Collection') this.manualFarmerCollection, @JsonKey(name: 'MP_Code') this.mpCode, @JsonKey(name: 'MP_Code_VLC_Uploader') this.mpCodeVlcUploader, @JsonKey(name: 'User_APP_Type') this.userAppType, @JsonKey(name: 'Result') this.result, @JsonKey(name: 'Mcc_Code_VLC_Uploader') this.mccCodeVlcUploader, @JsonKey(name: 'Zone_Code') this.zoneCode, @JsonKey(name: 'Zone_Name') this.zoneName});
   factory _LoginDataItem.fromJson(Map<String, dynamic> json) => _$LoginDataItemFromJson(json);
 
 @override@JsonKey(name: 'MCC_NAME') final  String? mccName;
@@ -513,6 +513,8 @@ class _LoginDataItem implements LoginDataItem {
 @override@JsonKey(name: 'User_APP_Type') final  String? userAppType;
 @override@JsonKey(name: 'Result') final  String? result;
 @override@JsonKey(name: 'Mcc_Code_VLC_Uploader') final  String? mccCodeVlcUploader;
+@override@JsonKey(name: 'Zone_Code') final  String? zoneCode;
+@override@JsonKey(name: 'Zone_Name') final  String? zoneName;
 
 /// Create a copy of LoginDataItem
 /// with the given fields replaced by the non-null parameter values.

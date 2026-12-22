@@ -153,6 +153,7 @@ class ApprovedDbtRemoteDataSourceImpl implements ApprovedDbtRemoteDataSource {
       'LocLatitude': latitude,
       'LocLongitude': longitude,
       'LocAddress': address,
+      'Source': 'M',
     });
     return DayWiseApproveResponse.fromJson(data);
   }
@@ -194,6 +195,7 @@ class ApprovedDbtRemoteDataSourceImpl implements ApprovedDbtRemoteDataSource {
             'FromDate': fromDate,
             'ToDate': toDate,
             'Qty': f.qty,
+            'Source': 'M',
           },
         )
         .toList();

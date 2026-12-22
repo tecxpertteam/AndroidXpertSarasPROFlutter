@@ -131,11 +131,19 @@ class DashboardMenuCatalog {
       tab: DashboardTab.report,
     ),
     DashboardMenuItem(
+      id: DashboardModuleId.dcsDemandReport,
+      title: 'DCS Demand Report',
+      icon: Icons.description_outlined,
+      tab: DashboardTab.report,
+    ),
+    /*
+    DashboardMenuItem(
       id: DashboardModuleId.dcsApprovedDemand,
       title: 'DCS Approved Demand',
       icon: Icons.assignment_turned_in_outlined,
       tab: DashboardTab.report,
     ),
+    */
     DashboardMenuItem(
       id: DashboardModuleId.farmerMilkPurchaseRegister,
       title: 'Farmer Milk Purchase Register',
@@ -182,6 +190,12 @@ class DashboardMenuCatalog {
       id: DashboardModuleId.dcsSaleBillPrint,
       title: 'DCS Sale Bill Print',
       icon: Icons.local_printshop_outlined,
+      tab: DashboardTab.report,
+    ),
+    DashboardMenuItem(
+      id: DashboardModuleId.transporterBillPrint,
+      title: 'Transporter Bill Print',
+      icon: Icons.print_outlined,
       tab: DashboardTab.report,
     ),
     DashboardMenuItem(

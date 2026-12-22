@@ -396,8 +396,11 @@ class _DemandCard extends StatelessWidget {
                 label: l10n.qty,
                 value: '${row.qty ?? ''} ${row.uom ?? ''}'.trim(),
               ),
-              DbtValuePill(label: l10n.rate, value: '${row.rate ?? ''}'),
-              DbtValuePill(label: l10n.amount, value: '${row.amount ?? ''}'),
+              if (row.approveQty != null)
+                DbtValuePill(
+                  label: l10n.approveQty,
+                  value: '${row.approveQty}',
+                ),
             ],
           ),
         ],

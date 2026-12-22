@@ -34,6 +34,8 @@ class FarmerFormScreen extends ConsumerWidget {
       }
     });
 
+    const janPlaceholder = 'Please Verify Jan Aadhar';
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -98,6 +100,14 @@ class FarmerFormScreen extends ConsumerWidget {
                                                 .updateField(mpNameHindi: v),
                                           ),
                                           _SyncedField(
+                                            label: l10n.jaVerify,
+                                            value: state.janVerify.isNotEmpty
+                                                ? state.janVerify
+                                                : janPlaceholder,
+                                            enabled: false,
+                                            onChanged: (_) {},
+                                          ),
+                                          _SyncedField(
                                             label: l10n.fatherName,
                                             value: state.fatherName,
                                             onChanged: (v) => controller
@@ -124,9 +134,34 @@ class FarmerFormScreen extends ConsumerWidget {
                                                 ? l10n.janAadhaarRequired
                                                 : l10n.janAadhaar,
                                             value: state.janAadhar,
+                                            enabled: !state.isJanAadharLocked,
                                             keyboardType: TextInputType.number,
                                             onChanged: (v) => controller
                                                 .updateField(janAadhar: v),
+                                          ),
+                                          _SyncedField(
+                                            label: l10n.jaAccountNo,
+                                            value: state.janAcc.isNotEmpty
+                                                ? state.janAcc
+                                                : janPlaceholder,
+                                            enabled: false,
+                                            onChanged: (_) {},
+                                          ),
+                                          _SyncedField(
+                                            label: l10n.jaIfsc,
+                                            value: state.janIfsc.isNotEmpty
+                                                ? state.janIfsc
+                                                : janPlaceholder,
+                                            enabled: false,
+                                            onChanged: (_) {},
+                                          ),
+                                          _SyncedField(
+                                            label: l10n.jaBankName,
+                                            value: state.janBankName.isNotEmpty
+                                                ? state.janBankName
+                                                : janPlaceholder,
+                                            enabled: false,
+                                            onChanged: (_) {},
                                           ),
                                           _SyncedField(
                                             label: l10n.mobileRequired,

@@ -79,6 +79,7 @@ abstract class DcsDemandRow with _$DcsDemandRow {
     @JsonKey(name: 'Item_Code') String? itemCode,
     @JsonKey(name: 'Item_Description') String? itemDescription,
     @JsonKey(name: 'Qty') dynamic qty,
+    @JsonKey(name: 'Approve_Qty') dynamic approveQty,
     @JsonKey(name: 'UOM') String? uom,
     @JsonKey(name: 'Rate') dynamic rate,
     @JsonKey(name: 'Amount') dynamic amount,
@@ -136,4 +137,54 @@ abstract class DcsApprovedDemandRow with _$DcsApprovedDemandRow {
 
   factory DcsApprovedDemandRow.fromJson(Map<String, dynamic> json) =>
       _$DcsApprovedDemandRowFromJson(json);
+}
+
+@freezed
+abstract class GetDcsAddDemandDataResponse with _$GetDcsAddDemandDataResponse {
+  @JsonSerializable(converters: asmxJsonConverters)
+  const factory GetDcsAddDemandDataResponse({
+    @JsonKey(name: 'Result') String? result,
+    @JsonKey(name: 'GetDCSAddDemandData')
+    List<DcsAddDemandDataItem>? demandDataList,
+    @JsonKey(name: 'Error_Msg') String? errorMsg,
+  }) = _GetDcsAddDemandDataResponse;
+
+  factory GetDcsAddDemandDataResponse.fromJson(Map<String, dynamic> json) =>
+      _$GetDcsAddDemandDataResponseFromJson(json);
+}
+
+@freezed
+abstract class DcsAddDemandDataItem with _$DcsAddDemandDataItem {
+  @JsonSerializable(converters: asmxJsonConverters)
+  const factory DcsAddDemandDataItem({
+    @JsonKey(name: 'ItemCode') String? itemCode,
+    @JsonKey(name: 'ItemDesc') String? itemDesc,
+    @JsonKey(name: 'Short_Description') String? shortDescription,
+    @JsonKey(name: 'UOM') String? uom,
+    @JsonKey(name: 'Rate') dynamic rate,
+    @JsonKey(name: 'PriceCode') dynamic priceCode,
+    @JsonKey(name: 'Qty') dynamic qty,
+    @JsonKey(name: 'Amount') dynamic amount,
+    @JsonKey(name: 'DemandPK_Id') dynamic demandPKId,
+    @JsonKey(name: 'Status') dynamic status,
+    @JsonKey(name: 'Approve_Qty') dynamic approveQty,
+    @JsonKey(name: 'ImageUrl') String? imageUrl,
+    @JsonKey(name: 'Result') String? result,
+  }) = _DcsAddDemandDataItem;
+
+  factory DcsAddDemandDataItem.fromJson(Map<String, dynamic> json) =>
+      _$DcsAddDemandDataItemFromJson(json);
+}
+
+@freezed
+abstract class SaveDcsAddDemandResponse with _$SaveDcsAddDemandResponse {
+  @JsonSerializable(converters: asmxJsonConverters)
+  const factory SaveDcsAddDemandResponse({
+    @JsonKey(name: 'Result') String? result,
+    @JsonKey(name: 'Response') String? response,
+    @JsonKey(name: 'Error') String? error,
+  }) = _SaveDcsAddDemandResponse;
+
+  factory SaveDcsAddDemandResponse.fromJson(Map<String, dynamic> json) =>
+      _$SaveDcsAddDemandResponseFromJson(json);
 }

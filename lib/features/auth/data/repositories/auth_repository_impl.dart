@@ -4,7 +4,6 @@ import '../../../../core/config/env_config.dart';
 import '../../../../core/constants/api_endpoints.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/errors/exceptions.dart';
-import '../../../../core/errors/failures.dart';
 import '../../../../core/network/base_repository.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/services/prefs_service.dart';
@@ -192,6 +191,8 @@ class AuthRepositoryImpl with BaseRepository implements AuthRepository {
       );
       await _prefs.save(StorageKeys.prefMpName, data.mpName);
       await _prefs.save(StorageKeys.prefResult, data.result);
+      await _prefs.save(StorageKeys.prefZoneCode, data.zoneCode);
+      await _prefs.save(StorageKeys.prefZoneName, data.zoneName);
       await _prefs.save(StorageKeys.prefAppUserCode, userId);
       await _prefs.save(StorageKeys.prefAppUserPassword, password);
       await _prefs.save(StorageKeys.loginStatus, 'true');
